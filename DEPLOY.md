@@ -13,7 +13,8 @@ This project exports a **static HTML site** for client previews. Each git push t
    - **Output directory:** `storage/app/static`
 
 4. Add an environment variable in Vercel → **Settings → Environment Variables**:
-   - `APP_KEY` — copy the value from your local `.env` file (the line starting with `APP_KEY=`)
+   - **Key:** `APP_KEY` (not `API_KEY`)
+   - **Value:** copy only the part after `=` from your local `.env` (e.g. `base64:…=` including the trailing `=`)
 
 5. Deploy. After the first deploy, optionally set `APP_URL` to your Vercel URL (e.g. `https://your-project.vercel.app`). The build script also sets this from `VERCEL_URL` automatically.
 

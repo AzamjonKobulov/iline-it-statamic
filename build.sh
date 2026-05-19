@@ -1,6 +1,9 @@
 #!/bin/sh
 set -e
 
+export LANG=C.UTF-8
+export LC_ALL=C.UTF-8
+
 # Vercel provides VERCEL_URL (e.g. my-app.vercel.app) — used for absolute asset URLs in HTML
 if [ -n "$VERCEL_URL" ]; then
   export APP_URL="https://${VERCEL_URL}"
@@ -8,10 +11,19 @@ fi
 
 export APP_ENV="${APP_ENV:-production}"
 
-# Install PHP (Amazon Linux 2023 on Vercel)
+# Install PHP 8.2 (available on Vercel's Amazon Linux 2023 image; 8.3 is not in repos)
 dnf clean metadata
-dnf install -y php8.3 php8.3-{common,mbstring,gd,bcmath,xml,fpm,intl,zip,fileinfo}
+dnf install -y php8.2 php8.2-{common,mbstring,gd,bcmath,xml,cli,intl,zip}
 dnf install -y wget nodejs npm
+
+# Use PHP 8.2 binary explicitly
+if command -v php8.2 >/dev/null 2>&1; then
+  ln -sf "$(command -v php8.2)" /usr/local/bin/php
+else
+  ln -sf "$(command -v php)" /usr/local/bin/php
+fi
+
+php -v
 
 # Install Composer
 EXPECTED_CHECKSUM="$(wget -q -O - https://composer.github.io/installer.sig)"
@@ -27,8 +39,8 @@ fi
 php composer-setup.php --quiet
 rm -f composer-setup.php
 
-# PHP dependencies (APP_KEY must be set in Vercel env — do not generate here)
-php composer.phar install --no-interaction --prefer-dist --optimize-autoloader --no-dev
+# APP_KEY must be set in Vercel env. PHP 8.2 is used only to run the static export (project requires 8.3 locally).
+php composer.phar install --no-interaction --prefer-dist --optimize-autoloader --no-dev --ignore-platform-req=php
 
 # Frontend build (must run before SSG; remove Vite dev "hot" file if present)
 rm -f public/hot
