@@ -39,8 +39,8 @@ fi
 php composer-setup.php --quiet
 rm -f composer-setup.php
 
-# APP_KEY must be set in Vercel env. PHP 8.2 is used only to run the static export (project requires 8.3 locally).
-php composer.phar install --no-interaction --prefer-dist --optimize-autoloader --no-dev --ignore-platform-req=php
+# APP_KEY must be set in Vercel env. Vercel only ships PHP 8.2; ignore platform checks for the static export build.
+php composer.phar install --no-interaction --prefer-dist --optimize-autoloader --no-dev --ignore-platform-reqs
 
 # Frontend build (must run before SSG; remove Vite dev "hot" file if present)
 rm -f public/hot
