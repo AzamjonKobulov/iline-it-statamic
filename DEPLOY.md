@@ -11,8 +11,10 @@ Push this project to GitHub (`main` branch).
 ### 2. Vercel project
 
 1. Sign in at [vercel.com](https://vercel.com) → **Add New Project** → import your GitHub repo.
-2. You can leave build settings as-is; GitHub Actions will deploy instead of Vercel’s builder.
-3. After the first successful deploy, copy your production URL (e.g. `https://iline-it-statamic.vercel.app`).
+2. **Disable Vercel’s own Git builds** (important — otherwise you get errors like “No Output Directory named static”):
+   - Either: after pushing `vercel.json` with `"deploymentEnabled": false`, redeploy settings sync from the repo
+   - Or manually: Project → **Settings** → **Git** → turn off automatic deployments for `main`
+3. After the first **GitHub Actions** deploy succeeds, copy your production URL (e.g. `https://iline-it-statamic.vercel.app`).
 
 ### 3. Vercel tokens (for GitHub Actions)
 
@@ -39,6 +41,16 @@ git push origin main
 ```
 
 Open **GitHub** → **Actions** → watch **Build and deploy to Vercel**. When it finishes, your Vercel URL shows the latest site.
+
+> **Ignore failed “Building” on Vercel’s Deployments tab** if Git is still triggering `npm run build` there. That build only compiles CSS/JS — it does **not** run Statamic’s static export. The real deploy is the green GitHub Action.
+
+### Troubleshooting: “No Output Directory named static”
+
+Vercel tried to build on its servers (only `npm run build`), not via GitHub Actions. Fix:
+
+1. Push the latest `vercel.json` (disables Git auto-deploy).
+2. In Vercel → **Settings** → **Build and Deployment**, set **Output Directory** to `storage/app/static` or leave blank (GitHub Actions uploads the built folder directly).
+3. Rely on **GitHub Actions** for deploys, not Vercel’s Git build log.
 
 ## Client review workflow
 
