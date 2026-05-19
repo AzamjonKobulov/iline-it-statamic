@@ -1,0 +1,33 @@
+<a
+  href="#hero"
+  x-show="showBackToTop"
+  x-transition:enter="transition ease-out duration-300"
+  x-transition:enter-start="opacity-0 translate-y-2"
+  x-transition:enter-end="opacity-100 translate-y-0"
+  x-transition:leave="transition ease-in duration-200"
+  x-transition:leave-start="opacity-100 translate-y-0"
+  x-transition:leave-end="opacity-0 translate-y-2"
+  @click.prevent="scrollToHero()"
+  class="size-12 shrink-0 flex-center fixed z-50 right-3.25 bg-brand-gray-40 rounded-xl smooth"
+  :class="[
+          cookiesAccepted ? 'bottom-3.25' : 'bottom-32 sm:bottom-14',
+          showBackToTop ? '' : 'pointer-events-none',
+        ]"
+  aria-label="Наверх"
+  title="Наверх"
+>
+  <svg
+    width="35"
+    height="35"
+    viewBox="0 0 35 35"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      d="M10.4785 15.2686L17.4999 8.7031L24.5214 15.2686L22.7285 17.186L18.8124 13.5242V24.5H16.1874V13.5242L12.2714 17.186L10.4785 15.2686Z"
+      fill="#090207"
+    />
+  </svg>
+</a>

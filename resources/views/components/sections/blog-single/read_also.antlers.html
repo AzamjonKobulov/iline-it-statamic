@@ -1,0 +1,39 @@
+<section id="read-also" class="overflow-hidden pb-30 md:pb-40 lg:pb-50">
+  <div class="container-base space-y-7">
+    <h6 class="p2 text-brand-gray-60">Читайте также</h6>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {{ if articles }} {{ articles }} {{ partial:components/cards/article_card
+      image_wrapper_class="sm:h-42.5" }} {{ /articles }} {{ else }} {{
+      partial:components/cards/article_card url="#"
+      image_wrapper_class="sm:h-42.5" image="/assets/images/article-1.webp"
+      category_primary="ИТ-аутсорсинг" category_secondary="Статья на vc"
+      title="9 признаков того, что вы не получаете необходимую ИТ-поддержку
+      максимум текста в" excerpt="Полноценная ИТ-поддержка необходима крупным
+      компаниям и небольшим организациям, скромным интернет-магазинам,
+      популярным отелям и пр. Сегодня практически не" date="15 октября 2021"
+      read_time="7 минут чтения" }} {{ partial:components/cards/article_card
+      url="#" image_wrapper_class="sm:h-42.5"
+      image="/assets/images/article-2.webp" category_primary="ИТ-аутсорсинг"
+      category_secondary="Статья на vc" title="Как мы боролись с «золотым»
+      Интернетом в бизнес-центре в Санкт-Петербурге" excerpt="Полноценная
+      ИТ-поддержка необходима крупным компаниям и небольшим организациям,
+      скромным интернет-магазинам, популярным отелям и пр. Сегодня практически
+      не" date="15 октября 2021" read_time="7 минут чтения" }} {{
+      partial:components/cards/article_card url="#"
+      image_wrapper_class="sm:h-42.5" image="/assets/images/article-3.webp"
+      category_primary="ИТ-аутсорсинг" category_secondary="Статья на vc"
+      title="Системный интегратор" excerpt="Полноценная ИТ-поддержка необходима
+      крупным компаниям и небольшим организациям, скромным интернет-магазинам,
+      популярным отелям и пр. Сегодня практически не" date="15 октября 2021"
+      read_time="7 минут чтения" }} {{ partial:components/cards/article_card
+      url="#" image_wrapper_class="sm:h-42.5"
+      image="/assets/images/article-4.webp" category_primary="ИТ-аутсорсинг"
+      category_secondary="Статья на vc" title="Что такое удаленный сервер для
+      бизнеса" excerpt="Полноценная ИТ-поддержка необходима крупным компаниям и
+      небольшим организациям, скромным интернет-магазинам, популярным отелям и
+      пр. Сегодня практически не" date="15 октября 2021" read_time="7 минут
+      чтения" }} {{ /if }}
+    </div>
+  </div>
+</section>

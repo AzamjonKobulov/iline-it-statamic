@@ -1,0 +1,34 @@
+<section id="principles-values" class="py-20 md:py-30 lg:py-40">
+  <div class="container-base grid lg:grid-cols-2 gap-5">
+    <!-- Title -->
+    <div class="space-y-6.25">
+      <h6 class="suptitle">Принципы и ценности компании</h6>
+      <h2>
+        Решаем проблемы
+        <span class="text-blue-gradient">быстро и качественно.</span>
+      </h2>
+    </div>
+
+    <!-- Work Steps Grid -->
+    <div
+      class="grid sm:grid-cols-2 gap-10 sm:gap-x-5 sm:gap-y-20 mt-10 lg:mt-0"
+    >
+      {{ if steps }} {{ steps }} {{ partial:components/cards/numbered_step_card
+      }} {{ /steps }} {{ else }} {{ partial:components/cards/numbered_step_card
+      icon="/assets/svgs/princ-value-icon-1.svg" icon_alt="24/7" title="24/7"
+      description="Мы работаем и принимаем заявки 24/7. SLA гарантируем в рамках
+      тарифа." }} {{ partial:components/cards/numbered_step_card
+      icon="/assets/svgs/princ-value-icon-2.svg" icon_alt="SLA"
+      title="Составляем план работ" description="Закрепляем сроки исполнения
+      задач SLA — вы всегда знаете, когда будет решен ваш вопрос." }} {{
+      partial:components/cards/numbered_step_card
+      icon="/assets/svgs/princ-value-icon-3.svg" icon_alt="Компетенции"
+      title="Компетенции" description="У нас работают специалисты высокого
+      уровня. Решаем не только поставленные задачи, но и предлагаем решения для
+      оптимизации бизнеса." }} {{ partial:components/cards/numbered_step_card
+      icon="/assets/svgs/princ-value-icon-4.svg" icon_alt="Надёжность"
+      title="Надёжность" description="Мы заинтересованы в долгосрочном
+      сотрудничестве и фиксируем все условия работы в договоре." }} {{ /if }}
+    </div>
+  </div>
+</section>

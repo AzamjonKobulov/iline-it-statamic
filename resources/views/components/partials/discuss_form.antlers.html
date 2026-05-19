@@ -1,0 +1,120 @@
+<form
+  action="{{ form_action ?? '#' }}"
+  method="post"
+  class="space-y-5 md:space-y-7.5 mt-10 lg:mt-15"
+  x-data="discussForm"
+  @submit.prevent="submit"
+  novalidate
+>
+  <div class="space-y-3.75 sm:space-y-5 lg:pace-y-6.25">
+    <p class="p2-medium">Введите свои данные</p>
+
+    <div class="space-y-5">
+      <div class="grid sm:grid-cols-2 gap-y-5 gap-x-2.5">
+        <div class="sm:col-span-2">
+          <label class="sr-only" for="{{ form_prefix }}-name">Имя</label>
+          <input
+            id="{{ form_prefix }}-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+            placeholder="Имя*"
+            class="h-13.25 lg:h-auto w-full bg-white text-brand-base rounded placeholder:text-brand-gray-40 outline-none focus:ring-2 focus:ring-brand-blue transition-all duration-100 pt-4.75 px-3 pb-4"
+            :aria-invalid="errors.name ? 'true' : 'false'"
+          />
+        </div>
+
+        <div class="relative">
+          <label class="sr-only" for="{{ form_prefix }}-email">E-mail</label>
+          <input
+            id="{{ form_prefix }}-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            placeholder="E-mail*"
+            class="h-13.25 lg:h-auto w-full bg-white rounded border-b text-brand-base placeholder:text-brand-gray-40 outline-none focus:ring-2 transition-all duration-100 pt-4.75 px-3 pb-4"
+            :class="errors.email ? 'border-brand-red text-brand-red focus:ring-brand-red' : 'border-transparent focus:ring-brand-blue'"
+            :aria-invalid="errors.email ? 'true' : 'false'"
+            :aria-describedby="errors.email ? '{{ form_prefix }}-email-error' : null"
+          />
+          <p
+            id="{{ form_prefix }}-email-error"
+            class="absolute top-[calc(100%+2px)] left-3 text-xs/3 text-brand-red"
+            x-show="errors.email"
+            x-cloak
+            x-text="errors.email"
+          ></p>
+        </div>
+
+        <div>
+          <label class="sr-only" for="{{ form_prefix }}-phone">Телефон</label>
+          <input
+            id="{{ form_prefix }}-phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            placeholder="Номер телефона"
+            class="h-13.25 lg:h-auto w-full bg-white text-brand-base rounded placeholder:text-brand-gray-40 outline-none focus:ring-2 focus:ring-brand-blue transition-all duration-100 pt-4.75 px-3 pb-4"
+          />
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="sr-only" for="{{ form_prefix }}-message">Сообщение</label>
+          <input
+            id="{{ form_prefix }}-message"
+            name="message"
+            type="text"
+            placeholder="Сообщение"
+            class="w-full bg-white text-brand-base rounded placeholder:text-brand-gray-40 outline-none focus:ring-2 focus:ring-brand-blue transition-all duration-100 pt-4.75 px-3 pb-4"
+          />
+        </div>
+      </div>
+
+      <label
+        for="{{ form_prefix }}-consent"
+        class="flex-base gap-2.5 cursor-pointer"
+      >
+        <div class="relative size-4.5 shrink-0 flex-center">
+          <input
+            id="{{ form_prefix }}-consent"
+            name="consent"
+            type="checkbox"
+            value="1"
+            required
+            class="peer hidden"
+            :aria-invalid="errors.consent ? 'true' : 'false'"
+          />
+
+          <span
+            class="pointer-events-none absolute inset-0 z-0 flex-center rounded-brand-xs border border-brand-gray-40 bg-white peer-checked:border-brand-blue peer-checked:bg-brand-blue smooth"
+          ></span>
+
+          <img
+            src="/assets/svgs/tick.svg"
+            alt=""
+            class="relative z-10 mb-px opacity-0 peer-checked:opacity-100 smooth"
+          />
+        </div>
+
+        <p class="text-xs/4 text-brand-gray-60">
+          Отправляя свои данные, я соглашаюсь на
+          <a href="{{ consent_url ?? '#' }}" class="text-brand-blue underline"
+            >обработку персональных данных</a
+          >
+        </p>
+      </label>
+      <p
+        class="text-xs/4 text-brand-red"
+        x-show="errors.consent"
+        x-cloak
+        x-text="errors.consent"
+      ></p>
+    </div>
+  </div>
+
+  <button type="submit" class="button-main w-full md:w-auto">
+    <span class="button__label">Отправить</span>
+  </button>
+</form>

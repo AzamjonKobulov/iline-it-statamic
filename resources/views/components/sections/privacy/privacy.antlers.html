@@ -1,0 +1,157 @@
+<section
+  id="privacy"
+  class="pt-24 md:pt-30 md-plus:pt-48 pb-20 md:pb-30 lg:pb-50"
+>
+  <div
+    class="container-base flex flex-col md-plus:flex-row justify-between gap-8 md:gap-10 lg:gap-24.75"
+    x-data="{
+            privacyTab: 1,
+            privacyNavOpen: false,
+            privacySections: [
+              { id: 1, label: '1.Общие положения' },
+              {
+                id: 2,
+                label:
+                  '2.Состав и получение персональных данных Клиентов',
+              },
+              {
+                id: 3,  
+                label:
+                  '3.Обработка и хранение персональных данных Клиентов',
+              },
+              {
+                id: 4,
+                label:
+                  '4.Использование и передача персональных данных Клиентов',
+              },
+              {
+                id: 5,
+                label:
+                  '5.Использование и передача персональных данных Клиентов',
+              },
+              {
+                id: 6,
+                label:
+                  '6.Защита персональных данных Клиентов от несанкционированного доступа',
+              },
+            ],
+            activePrivacyLabel() {
+              const section = this.privacySections.find(
+                (item) => item.id === this.privacyTab,
+              );
+              return section ? section.label : '';
+            },
+            selectPrivacyTab(id) {
+              this.privacyTab = id;
+              this.privacyNavOpen = false;
+            },
+          }"
+  >
+    <!-- Aside Navigation Tabs -->
+    <aside class="md-plus:max-w-80 lg:max-w-93.5 shrink-0 md-plus:space-y-12.5">
+      <h5 id="privacy-nav-heading">Политика конфиденциальности</h5>
+
+      <!-- Mobile / tablet: section dropdown (below md-plus) -->
+      <div class="md-plus:hidden relative mt-6 md-plus:mt-0">
+        <button
+          type="button"
+          class="w-full flex-between items-center gap-3 border-b border-brand-gray-40 pb-3 p1-medium text-brand-black text-left smooth"
+          @click="privacyNavOpen = !privacyNavOpen"
+          :aria-expanded="privacyNavOpen"
+          aria-haspopup="listbox"
+          aria-controls="privacy-nav-dropdown"
+        >
+          <span
+            class="min-w-0 text-brand-base/4.5 pr-2"
+            x-text="activePrivacyLabel()"
+          ></span>
+          <svg
+            width="12"
+            height="8"
+            viewBox="0 0 12 8"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M7.05055 3.70173L10.5143 -6.49418e-08L12 1.58777L6 8L-1.02308e-06 1.58777L1.48569 7.57607e-08L4.94946 3.70175L6.00041 4.71894L7.05055 3.70173Z"
+              fill="#535354"
+            />
+          </svg>
+        </button>
+
+        <div
+          id="privacy-nav-dropdown"
+          x-cloak
+          x-show="privacyNavOpen"
+          x-transition:enter="transition ease-out duration-200"
+          x-transition:enter-start="opacity-0 -translate-y-1"
+          x-transition:enter-end="opacity-100 translate-y-0"
+          x-transition:leave="transition ease-in duration-150"
+          x-transition:leave-start="opacity-100 translate-y-0"
+          x-transition:leave-end="opacity-0 -translate-y-1"
+          @click.outside="privacyNavOpen = false"
+          class="absolute left-0 right-0 top-full z-20 mt-2 rounded-brand-2xl bg-brand-gray-20 p-5 shadow-sm"
+          role="listbox"
+          :aria-label="'Разделы политики конфиденциальности'"
+        >
+          <ul class="space-y-5 text-brand-base/4.5 md:p1-medium text-left">
+            <template
+              x-for="section in privacySections"
+              :key="'m-' + section.id"
+            >
+              <li>
+                <button
+                  type="button"
+                  role="option"
+                  class="w-full text-left smooth"
+                  :aria-selected="privacyTab === section.id"
+                  :class="
+                          privacyTab === section.id
+                            ? 'text-brand-blue font-medium'
+                            : 'text-brand-gray-80 hover:text-brand-blue'
+                        "
+                  @click="selectPrivacyTab(section.id)"
+                  x-text="section.label"
+                ></button>
+              </li>
+            </template>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Desktop: sidebar tab list (md-plus and up) -->
+      <ul
+        class="hidden md-plus:block space-y-5 p1-medium text-left"
+        role="tablist"
+        aria-labelledby="privacy-nav-heading"
+      >
+        <template x-for="section in privacySections" :key="'d-' + section.id">
+          <li>
+            <button
+              type="button"
+              role="tab"
+              :id="'privacy-tab-' + section.id"
+              :aria-selected="privacyTab === section.id"
+              :aria-controls="'privacy-panel-' + section.id"
+              class="w-full text-left smooth"
+              :class="
+                      privacyTab === section.id
+                        ? 'text-brand-blue font-medium'
+                        : 'text-brand-gray-80 hover:text-brand-blue'
+                    "
+              @click="privacyTab = section.id"
+              x-text="section.label"
+            ></button>
+          </li>
+        </template>
+      </ul>
+    </aside>
+
+    <!-- Content -->
+    <div class="flex-1 min-w-0">
+      {{ if panels }} {{ panels }} {{ partial:components/cards/privacy_panel
+      :id="id" :index="index" }} {{ /panels }} {{ else }} {{
+      partial:components/cards/stubs/privacy_privacy }} {{ /if }}
+    </div>
+  </div>
+</section>

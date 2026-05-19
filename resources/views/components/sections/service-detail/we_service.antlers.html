@@ -1,0 +1,23 @@
+<section id="we-service" class="pb-20 md:pb-24 lg:pb-30">
+  <div
+    class="container-base flex flex-col md:flex-row gap-10 md:gap-15 lg:gap-24.75"
+  >
+    <div class="space-y-5 md:space-y-6.25">
+      <h6 class="suptitle">МЫ ОБСЛУЖИВАЕМ</h6>
+      <h2>
+        Пусть ИТ-система <br class="hidden md:block" />
+        станет и <br class="hidden md:block" />
+        вашим
+        <span class="text-blue-gradient">конкурентным преимуществом!</span>
+      </h2>
+    </div>
+
+    <div class="md:max-w-70 w-full space-y-6 md:space-y-9 lg:space-y-12">
+      {{ if stats }} {{ stats }} {{ partial:components/cards/stat_block }} {{
+      /stats }} {{ else }} {{ partial:components/cards/stat_block value="70"
+      label="Компаний" }} {{ partial:components/cards/stat_block value="1650"
+      label="Компьютеров" }} {{ partial:components/cards/stat_block value="90"
+      label="Серверов" }} {{ /if }}
+    </div>
+  </div>
+</section>

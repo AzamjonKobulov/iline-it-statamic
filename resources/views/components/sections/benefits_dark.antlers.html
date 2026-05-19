@@ -1,0 +1,33 @@
+<section
+  id="{{ if variant == 'availabilities' }}availabilities{{ else }}benefits{{ /if }}"
+  class="bg-brand-black {{ if variant == 'availabilities' }}py-20 md:py-30 lg:py-38.75{{ else }}py-20 sm:py-30 lg:py-38.75{{ /if }}"
+>
+  <div class="container-base">
+    <div class="flex flex-col sm:flex-row justify-between gap-5 sm:gap-4">
+      <h6 class="suptitle max-w-47.25 w-full xl:w-auto xl:max-w-none">
+        {{ if variant == 'availabilities' }} ВАМ ВСЕГДА БУДЕТ ДОСТУПНО {{ else
+        }} Преимущества <br />
+        IT-аутсорсинга {{ /if }}
+      </h6>
+      <h3 class="max-w-231.25 text-white">
+        {{ if variant == 'availabilities' }}
+        <span class="text-blue-gradient"> Всё необходимое </span>
+        для бесперебойной работы вашего бизнеса {{ else }} Не тратьте время на
+        поиск дорогих сотрудников в штат —<span class="text-blue-gradient">
+          работайте сразу с профессионалами
+        </span>
+        {{ /if }}
+      </h3>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4 lg:gap-5 mt-10 sm:mt-15 lg:mt-20">
+      {{ if variant == 'availabilities' }} {{ if items }} {{ items }} {{
+      partial:components/cards/benefit_card }} {{ /items }} {{ else }} {{
+      partial:components/partials/availabilities_items_static }} {{ /if }} {{
+      else }} {{ if benefits }} {{ benefits }} {{
+      partial:components/cards/benefit_card }} {{ /benefits }} {{ else }} {{
+      partial:components/partials/home_benefits_items_static }} {{ /if }} {{ /if
+      }}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+<div class="swiper-slide h-auto!">
+  <a
+    href="{{ url }}"
+    class="group flex flex-col lg:flex-row h-full bg-brand-black rounded-brand-2xl overflow-hidden"
+  >
+    <div class="h-55 lg:h-auto lg:w-71.25 shrink-0">
+      <img
+        src="{{ image }}"
+        alt="{{ name }}"
+        class="h-full lg:size-full object-contain mx-auto lg:object-cover"
+      />
+    </div>
+    <div
+      class="flex-1 flex-between flex-col lg:block items-start relative text-white p-6 lg:pt-8.75 lg:pl-7.5 lg:pb-7.5 pr-5"
+    >
+      <div class="space-y-4 lg:space-y-5">
+        <div class="space-y-2 lg:space-y-2.5">
+          <p
+            class="text-brand-sm/4 lg:text-brand-base/4.5 tracking-[4%] uppercase text-brand-gray-60"
+          >
+            {{ experience }}
+          </p>
+          <h4 class="text-[32px]/8.25 group-hover:text-brand-blue smooth">
+            {{ name }}
+          </h4>
+        </div>
+        <p class="p1">{{ description }}</p>
+      </div>
+
+      <div
+        class="size-10 shrink-0 bottom-7.5 left-7.5 flex-center bg-brand-gray-100 rounded-brand-full rounded-brand-xl group-hover:bg-brand-blue smooth mt-9"
+      >
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 22 22"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          class="group-hover:-rotate-45 smooth"
+          aria-hidden="true"
+        >
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M13.5502 2.97559L21.0536 11.0001L13.5502 19.0246L11.3589 16.9756L15.5438 12.5001H3V9.50008H15.5438L11.3589 5.02457L13.5502 2.97559Z"
+            fill="white"
+          />
+        </svg>
+      </div>
+    </div>
+  </a>
+</div>

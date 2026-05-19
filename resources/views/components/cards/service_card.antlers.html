@@ -1,0 +1,44 @@
+{{ if layout == 'slider' }}
+<div class="swiper-slide h-auto!">
+  {{ /if }}
+  <a
+    href="{{ url }}"
+    class="group relative flex {{ if layout == 'slider' }}h-full lg:min-h-90 {{ /if }}flex-col items-end justify-between lg:items-start lg:flex-row bg-brand-black rounded-brand-2xl overflow-hidden"
+  >
+    <div
+      class="{{ if layout == 'slider' }}w-full {{ /if }}lg:max-w-82.5 space-y-3 lg:space-y-5 p-6 sm:pt-8 sm:pl-7 sm:pr-7.5 lg:px-7.5 lg:pt-8.75 lg:pb-7.5"
+    >
+      <h5 class="text-white group-hover:text-brand-blue smooth">{{ title }}</h5>
+      <p class="p1 text-brand-gray-40">{{ description }}</p>
+    </div>
+
+    <img
+      src="{{ image }}"
+      alt="{{ if image_alt }}{{ image_alt }}{{ else }}{{ title }}{{ /if }}"
+      class="{{ if layout == 'slider' }}h-55.5 sm:h-67.25 w-61.25 shrink-0 self-end object-cover lg:absolute lg:right-0 lg:bottom-0 lg:h-full{{ else }}h-55.5 sm:h-67.25 lg:h-full sm:w-61.25 object-cover{{ /if }}"
+    />
+
+    <div
+      class="size-10 shrink-0 absolute bottom-7.5 left-7.5 flex-center bg-brand-gray-100 rounded-brand-full rounded-brand-xl group-hover:bg-brand-blue smooth"
+    >
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 22 22"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        class="group-hover:-rotate-45 smooth"
+        aria-hidden="true"
+      >
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M13.5502 2.97559L21.0536 11.0001L13.5502 19.0246L11.3589 16.9756L15.5438 12.5001H3V9.50008H15.5438L11.3589 5.02457L13.5502 2.97559Z"
+          fill="white"
+        />
+      </svg>
+    </div>
+  </a>
+  {{ if layout == 'slider' }}
+</div>
+{{ /if }}

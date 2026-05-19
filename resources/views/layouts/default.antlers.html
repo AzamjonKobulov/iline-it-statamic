@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="{{ site:short_locale ?? 'ru' }}">
+  <head>
+    {{ partial:partials/seo }}
+    {{ vite src="resources/js/site.js|resources/css/site.css" }}
+  </head>
+  <body>
+    {{ partial:partials/header }}
+    {{ template_content }}
+    {{ partial:partials/footer }}
+  </body>
+</html>

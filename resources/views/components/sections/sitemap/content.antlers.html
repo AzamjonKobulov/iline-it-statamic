@@ -1,0 +1,45 @@
+<main>
+  <section
+    id="sitemap"
+    class="pt-24 md:pt-30 md-plus:pt-48 pb-20 md:pb-30 lg:pb-40"
+  >
+    <div class="container-base grid md:grid-cols-2 items-start gap-5">
+      <!-- Left column(Sitemap) -->
+      <div class="space-y-10 md:space-y-15 lg:space-y-20">
+        <h1 class="h2">Карта сайта «Ай Лайн»</h1>
+
+        <!-- Pages -->
+        <div class="space-y-5">
+          {{ if pages }} {{ pages }} {{ partial:components/cards/sitemap_page
+          :title="title" :url="url" :blocks="blocks" }} {{ /pages }} {{ else }}
+          {{ partial:components/cards/stubs/sitemap_content }} {{ /if }}
+        </div>
+      </div>
+
+      <!-- Right column(reques a commercial offer) -->
+      <div
+        class="hidden md:block space-y-7.5 bg-brand-gray-20 rounded-brand-2xl overflow-hidden"
+      >
+        <div class="space-y-5 px-7.5 pt-7.5 lg:px-10 lg:pt-10">
+          <div class="space-y-2.5">
+            <h5>Запросить коммерческое предложение</h5>
+            <p class="p1 text-brand-gray-100">
+              Рассчитайте стоимость обслуживания вашей компании и выберите
+              удобный способ получения
+            </p>
+          </div>
+          <button type="button" class="button-main">
+            <span class="button__label">Получить КП</span>
+          </button>
+        </div>
+
+        <!-- Image -->
+        <img
+          src="/assets/svgs/request-a-commercial-offer-gradient.svg"
+          alt="Request Commercial Offer"
+          class="w-full"
+        />
+      </div>
+    </div>
+  </section>
+</main>

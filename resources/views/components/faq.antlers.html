@@ -1,0 +1,18 @@
+<section
+  id="{{ id ?? 'faq' }}"
+  class="{{ section_class ?? 'overflow-hidden pb-33 md:pb-40 lg:pb-50' }}"
+>
+  <div class="container-base">
+    {{ partial:components/section-title :suptitle="suptitle ?? 'FAQ'"
+    :title="title" }}
+    <div
+      class="divide-y divide-brand-gray-40 border-y border-brand-gray-40 mt-20"
+      x-data="{ openIndex: null }"
+    >
+      {{ if items }} {{ items }} {{ partial:components/faq_item :index="index"
+      :question="question" :answer="answer" :number="number"
+      :show_number="show_number ?? true" }} {{ /items }} {{ else }} {{ slot }}
+      {{ /if }}
+    </div>
+  </div>
+</section>

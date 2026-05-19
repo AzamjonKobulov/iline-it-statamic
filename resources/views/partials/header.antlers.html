@@ -1,0 +1,1429 @@
+<header
+  class="fixed top-0 left-0 right-0 z-50"
+  x-data="{
+        activePage: (() => {
+          const segment = location.pathname.replace(/\/$/, '').split('/').filter(Boolean).pop();
+          return segment || 'home';
+        })(),
+        secondaryPages: ['about', 'clients', 'contacts', 'pricing', 'sitemap', 'team-persona', '404'],
+        isSecondaryPage: false,
+        scrolled: false,
+        firstHeroDark: false,
+        wideLg: true,
+        desktopNavTransform: '',
+        mobileMenuOpen: false,
+        mobileServicesOpen: false,
+        mobileLang: 'RU',
+        mobileLangOpen: false,
+        openMobileMenu() {
+          this.mobileMenuOpen = true;
+          document.documentElement.classList.add('overflow-hidden');
+        },
+        closeMobileMenu() {
+          this.mobileMenuOpen = false;
+          this.mobileServicesOpen = false;
+          this.mobileLangOpen = false;
+          document.documentElement.classList.remove('overflow-hidden');
+        },
+        toggleMobileServices() {
+          this.mobileServicesOpen = !this.mobileServicesOpen;
+        },
+        detectFirstHeroDark() {
+          const firstSection = document.querySelector('main section, section');
+          this.firstHeroDark = firstSection
+            ? firstSection.classList.contains('bg-brand-black')
+            : false;
+        },
+        syncWideLg() {
+          this.wideLg = window.matchMedia('(min-width: 1024px)').matches;
+        },
+        updateDesktopNavTranslate() {
+          const outer = this.$refs.desktopNav;
+          const track = this.$refs.desktopNavTrack;
+          if (!outer || !track || outer.clientWidth === 0) return;
+          const dx = (outer.clientWidth - track.offsetWidth) / 2;
+          if (!this.scrolled && dx > 0) {
+            this.desktopNavTransform =
+              'transform: translate3d(' + -dx + 'px, 0, 0)';
+          } else {
+            this.desktopNavTransform = 'transform: translate3d(0, 0, 0)';
+          }
+        },
+        updateScrolled() {
+          this.scrolled =
+            window.scrollY > 16 || document.documentElement.scrollTop > 16;
+          this.$nextTick(() => this.updateDesktopNavTranslate());
+        },
+      }"
+  x-init="if (activePage === 'blog') activePage = 'blogs'; isSecondaryPage = secondaryPages.includes(activePage); syncWideLg(); detectFirstHeroDark(); updateScrolled()"
+  @scroll.window="updateScrolled()"
+  @resize.window="syncWideLg(); updateDesktopNavTranslate()"
+  :class="
+        scrolled
+          ? 'bg-white shadow-sm text-brand-black'
+          : isSecondaryPage && wideLg
+            ? firstHeroDark
+              ? 'shadow-sm bg-brand-black text-white'
+              : 'shadow-sm bg-white text-brand-black'
+            : firstHeroDark
+              ? 'text-white transition-[box-shadow] duration-300 ease-out'
+              : 'text-brand-black transition-[box-shadow] duration-300 ease-out'
+      "
+>
+  <nav class="container-base">
+    <!-- Primary nav (default; also used on secondary pages below lg) -->
+    <div x-show="!isSecondaryPage || !wideLg">
+      <!-- Top (desktop: hidden after scroll; mobile: always visible) -->
+      <div
+        class="flex-between border-brand-gray-100/10 py-1.75 md-plus:border-b md-plus:py-4 xl:py-3.75"
+        :class="{ 'md-plus:hidden!': scrolled }"
+      >
+        <!-- Logo -->
+        <a href="/">
+          <img
+            :src="
+                firstHeroDark && !scrolled
+                  ? '/assets/svgs/logo-white.svg'
+                  : '/assets/svgs/logo.svg'
+              "
+            alt="I-Line"
+            class="w-19.5 h-5.75 lg:18.75 md-plus:h-6 xl:w-21 xl:h-7 shrink-0 object-contain object-left"
+          />
+        </a>
+
+        <!-- Links Mobile & Address (Desktop) -->
+        <div class="hidden md-plus:flex">
+          <!-- Address (Desktop): top row from lg (1024px); under lg contacts sit in bottom strip -->
+          <div
+            class="max-lg:hidden lg:flex gap-6 xl:gap-10 md:text-xs md-plus:text-sm xl:text-base"
+          >
+            <!-- Socials -->
+            <div class="space-y-1.25">
+              <span class="text-brand-gray-60 text-xs/3.5">Связаться</span>
+              <ul class="flex-base gap-2">
+                <li>
+                  <a
+                    href="/"
+                    :class="
+                        firstHeroDark && !scrolled
+                          ? 'text-white'
+                          : 'text-brand-black'
+                      "
+                  >
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <g clip-path="url(#clip0_11336_3665)">
+                        <path
+                          d="M10 19C14.9706 19 19 14.9706 19 10C19 5.02944 14.9706 1 10 1C5.02944 1 1 5.02944 1 10C1 14.9706 5.02944 19 10 19Z"
+                          fill="currentColor"
+                        />
+                        <path
+                          fill-rule="evenodd"
+                          clip-rule="evenodd"
+                          d="M5.07523 9.90496C7.69891 8.76187 9.44845 8.00827 10.3238 7.64417C12.8232 6.60458 13.3426 6.424 13.6811 6.41803C13.7555 6.41672 13.922 6.43517 14.0298 6.52267C14.1209 6.59655 14.1459 6.69635 14.1579 6.7664C14.1699 6.83645 14.1848 6.99602 14.173 7.1207C14.0375 8.54381 13.4515 11.9973 13.1533 13.5912C13.0272 14.2657 12.7787 14.4918 12.5383 14.5139C12.0156 14.562 11.6187 14.1685 11.1125 13.8367C10.3204 13.3175 9.87291 12.9942 9.10402 12.4876C8.21544 11.902 8.79147 11.5802 9.29787 11.0542C9.4304 10.9165 11.7332 8.82198 11.7778 8.63197C11.7833 8.60821 11.7885 8.51963 11.7359 8.47285C11.6833 8.42608 11.6056 8.44207 11.5495 8.4548C11.4701 8.47283 10.2047 9.30922 7.75329 10.964C7.39411 11.2106 7.06877 11.3308 6.77728 11.3245C6.45593 11.3175 5.83779 11.1428 5.37827 10.9934C4.81464 10.8102 4.36668 10.7133 4.40569 10.4022C4.42601 10.2401 4.64919 10.0744 5.07523 9.90496Z"
+                          :fill="
+                              firstHeroDark && !scrolled ? '#090207' : 'white'
+                            "
+                        />
+                      </g>
+                      <defs>
+                        <clipPath id="clip0_11336_3665">
+                          <rect
+                            width="18"
+                            height="18"
+                            fill="white"
+                            transform="translate(1 1)"
+                          />
+                        </clipPath>
+                      </defs>
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/"
+                    :class="
+                        firstHeroDark && !scrolled
+                          ? 'text-white'
+                          : 'text-brand-black'
+                      "
+                  >
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M10.0004 1.05078H9.99591C5.06256 1.05078 1.05078 5.05364 1.05078 9.97578C1.05078 11.9281 1.68157 13.7377 2.75414 15.2069L1.63907 18.5226L5.07822 17.4259C6.49302 18.3608 8.18072 18.9008 10.0004 18.9008C14.9337 18.9008 18.9455 14.8968 18.9455 9.97578C18.9455 5.05476 14.9337 1.05078 10.0004 1.05078Z"
+                        fill="currentColor"
+                      />
+                      <path
+                        d="M15.2077 13.654C14.9918 14.262 14.1351 14.7662 13.4518 14.9135C12.9843 15.0128 12.3736 15.092 10.318 14.2419C7.68854 13.1553 5.99525 10.49 5.86328 10.3171C5.7369 10.1442 4.80078 8.90586 4.80078 7.62512C4.80078 6.34438 5.45282 5.72075 5.71565 5.453C5.9315 5.23322 6.28828 5.13281 6.63052 5.13281C6.74124 5.13281 6.84078 5.13839 6.93025 5.14285C7.19308 5.15401 7.32506 5.16963 7.49841 5.58353C7.71427 6.10229 8.23993 7.38303 8.30256 7.51467C8.36631 7.64632 8.43006 7.82482 8.34058 7.99774C8.2567 8.17624 8.18289 8.25545 8.05091 8.40717C7.91894 8.5589 7.79368 8.67492 7.6617 8.8378C7.54091 8.97949 7.40447 9.13121 7.55657 9.39338C7.70868 9.64998 8.23433 10.5057 9.00828 11.1929C10.007 12.0798 10.8168 12.3632 11.1064 12.4837C11.3223 12.5729 11.5795 12.5517 11.7372 12.3844C11.9374 12.1691 12.1846 11.8121 12.4362 11.4606C12.6152 11.2085 12.8411 11.1773 13.0782 11.2665C13.3198 11.3502 14.5981 11.9805 14.861 12.111C15.1238 12.2427 15.2972 12.3052 15.3609 12.4156C15.4235 12.5261 15.4235 13.0448 15.2077 13.654Z"
+                        :fill="
+                            firstHeroDark && !scrolled ? '#090207' : 'white'
+                          "
+                      />
+                    </svg>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Sales Department Phone -->
+            <div class="space-y-1.25">
+              <span class="text-brand-gray-60 text-xs/3.5">Отдел продаж</span>
+              <a
+                href="tel:+78123857484"
+                class="block text-sm/3.5 hover:text-brand-blue whitespace-nowrap"
+                >+7 (812) 385-74-84</a
+              >
+            </div>
+
+            <!-- Working Hours -->
+            <div
+              class="xl:max-w-39.5 xl:w-full xl:whitespace-nowrap space-y-1.25"
+            >
+              <span class="text-brand-gray-60 text-xs/3.5">Время работы</span>
+              <span class="block text-sm/3.5">пн-пт с 9:00 до 18:00</span>
+            </div>
+
+            <!-- Working Hours -->
+            <div class="xl:min-w-max space-y-1.25">
+              <span class="text-brand-gray-60 text-xs/3.5">Адрес</span>
+              <a
+                href="/"
+                class="block text-sm/3.5 hover:text-brand-blue"
+                >Санкт-Петербург, Большая Посадская, д. 16, офис 400</a
+              >
+            </div>
+          </div>
+
+          <!-- Links: top row md-plus–lg (under 1024); hidden lg+ (desktop nav in bottom row) -->
+          <ul
+            class="hidden md-plus:flex lg:hidden flex flex-base gap-4 font-medium text-xs md-plus:text-sm/4.5 xl:text-base/5"
+          >
+            <li
+              class="relative"
+              x-data="{ open: false }"
+              @keydown.escape.window="open = false"
+            >
+              <button
+                type="button"
+                class="flex-base gap-1 hover:text-brand-blue smooth"
+                @click="open = !open"
+                :aria-expanded="open"
+                aria-haspopup="true"
+                aria-controls="nav-services-menu"
+              >
+                <span>Услуги</span>
+                <svg
+                  class="shrink-0"
+                  width="10"
+                  height="6"
+                  viewBox="0 0 10 6"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                  :class="{ 'rotate-180': open }"
+                >
+                  <path
+                    d="M5.87546 2.7763L8.76192 -5.41181e-08L10 1.19083L5 6L-2.62633e-07 1.19083L1.23808 1.85209e-08L4.12455 2.77631L5.00034 3.53921L5.87546 2.7763Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </button>
+
+              <div
+                id="nav-services-menu"
+                x-cloak
+                x-show="open"
+                x-transition
+                @click.outside="open = false"
+                class="absolute top-full left-0 z-50 min-w-40 overflow-hidden rounded-brand-md border shadow-lg"
+                :class="
+                    (scrolled ? 'mt-4' : 'mt-1') +
+                    (firstHeroDark && !scrolled
+                      ? ' border-white/20 bg-brand-black text-white'
+                      : ' border-brand-gray-20 bg-white text-brand-black')
+                  "
+              >
+                <ul class="text-sm/4.5">
+                  <li
+                    class="hover:bg-brand-gray-20 hover:text-brand-blue px-3.75 py-2.5"
+                  >
+                    <a
+                      href="/service"
+                      @click="open = false"
+                      class="block"
+                      >Разработка</a
+                    >
+                  </li>
+                  <li
+                    class="hover:bg-brand-gray-20 hover:text-brand-blue px-3.75 py-2.5"
+                  >
+                    <a href="#" @click="open = false" class="block"
+                      >Обслуживание</a
+                    >
+                  </li>
+                  <li
+                    class="hover:bg-brand-gray-20 hover:text-brand-blue px-3.75 py-2.5"
+                  >
+                    <a href="#" @click="open = false" class="block"
+                      >Виртуализация</a
+                    >
+                  </li>
+                  <li
+                    class="hover:bg-brand-gray-20 hover:text-brand-blue px-3.75 py-2.5"
+                  >
+                    <a href="#" @click="open = false" class="block"
+                      >Корпоративные данные</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="/pricing" class="hover:text-brand-blue">Тарифы</a>
+            </li>
+            <li>
+              <a href="/about" class="hover:text-brand-blue">О компании</a>
+            </li>
+            <li>
+              <a href="/clients" class="hover:text-brand-blue">Клиенты</a>
+            </li>
+            <li>
+              <a href="/blogs" class="hover:text-brand-blue">Блог</a>
+            </li>
+            <li>
+              <a href="/contacts" class="hover:text-brand-blue"
+                >Контакты</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button
+          type="button"
+          class="md-plus:hidden xl:hidden"
+          aria-label="Открыть меню"
+          :aria-expanded="mobileMenuOpen"
+          @click="openMobileMenu()"
+        >
+          <svg
+            :class="
+                firstHeroDark && !scrolled ? 'text-white' : 'text-brand-black'
+              "
+            width="40"
+            height="40"
+            viewBox="0 0 40 40"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <line
+              x1="7"
+              y1="11"
+              x2="33"
+              y2="11"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <line
+              x1="7"
+              y1="19"
+              x2="33"
+              y2="19"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <line
+              x1="7"
+              y1="27"
+              x2="33"
+              y2="27"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Bottom: second logo only when scrolled (x-show removes it from flow at top) -->
+      <div
+        class="max-md-plus:hidden flex-between lg:flex-base w-full gap-4 pt-4 pb-5 md-plus:gap-6"
+      >
+        <div
+          x-show="scrolled"
+          class="flex h-5.75 w-19.5 shrink-0 items-center justify-start"
+        >
+          <a href="/" class="flex">
+            <img
+              src="/assets/svgs/logo.svg"
+              alt="I-Line"
+              class="h-5.75 w-19.5 lg:h-6 lg:w-18.75 xl:w-21 xl:h-7 shrink-0 object-contain object-left"
+            />
+          </a>
+        </div>
+
+        <!-- Desktop nav: hidden under 1024 when at top (links in top row); always when scrolled or lg+ -->
+        <div
+          x-ref="desktopNav"
+          class="hidden min-w-0 flex-1 md-plus:flex md-plus:justify-center md-plus:items-start text-brand-base/4.5 lg:text-base/5"
+          :class="{ 'md-plus:!hidden': !scrolled && !wideLg }"
+        >
+          <ul
+            x-ref="desktopNavTrack"
+            class="m-0 inline-flex list-none flex-wrap gap-4 lg:gap-5 p-0 font-medium leading-5 transition-transform duration-300 ease-out will-change-transform"
+            :style="desktopNavTransform"
+          >
+            <li
+              class="relative"
+              x-data="{ open: false }"
+              @keydown.escape.window="open = false"
+            >
+              <button
+                type="button"
+                class="flex-base gap-1 hover:text-brand-blue smooth"
+                @click="open = !open"
+                :aria-expanded="open"
+                aria-haspopup="true"
+                aria-controls="nav-services-menu-desktop"
+              >
+                <span>Услуги</span>
+                <svg
+                  class="shrink-0"
+                  width="10"
+                  height="6"
+                  viewBox="0 0 10 6"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                  :class="{ 'rotate-180': open }"
+                >
+                  <path
+                    d="M5.87546 2.7763L8.76192 -5.41181e-08L10 1.19083L5 6L-2.62633e-07 1.19083L1.23808 1.85209e-08L4.12455 2.77631L5.00034 3.53921L5.87546 2.7763Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </button>
+
+              <div
+                id="nav-services-menu-desktop"
+                x-cloak
+                x-show="open"
+                x-transition
+                @click.outside="open = false"
+                class="absolute top-full left-0 z-50 min-w-40 overflow-hidden rounded-brand-md border shadow-lg"
+                :class="
+                    (scrolled ? 'mt-8.5' : 'mt-2') +
+                    (firstHeroDark && !scrolled
+                      ? ' border-white/20 bg-brand-black text-white'
+                      : ' border-brand-gray-20 bg-white text-brand-black')
+                  "
+              >
+                <ul class="text-sm/3.5">
+                  <li
+                    class="hover:bg-brand-gray-20 hover:text-brand-blue px-3.75 py-2.5"
+                  >
+                    <a
+                      href="/service"
+                      @click="open = false"
+                      class="block"
+                      >Разработка</a
+                    >
+                  </li>
+                  <li
+                    class="hover:bg-brand-gray-20 hover:text-brand-blue px-3.75 py-2.5"
+                  >
+                    <a href="#" @click="open = false" class="block"
+                      >Обслуживание</a
+                    >
+                  </li>
+                  <li
+                    class="hover:bg-brand-gray-20 hover:text-brand-blue px-3.75 py-2.5"
+                  >
+                    <a href="#" @click="open = false" class="block"
+                      >Виртуализация</a
+                    >
+                  </li>
+                  <li
+                    class="hover:bg-brand-gray-20 hover:text-brand-blue px-3.75 py-2.5"
+                  >
+                    <a href="#" @click="open = false" class="block"
+                      >Корпоративные данные</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="/pricing" class="hover:text-brand-blue">Тарифы</a>
+            </li>
+            <li>
+              <a href="/about" class="hover:text-brand-blue">О компании</a>
+            </li>
+            <!-- More links: dropdown only when scrolled (lg–xl); at top, inline links below -->
+            <li class="relative xl:hidden" x-show="scrolled">
+              <div
+                x-data="{ open: false }"
+                @keydown.escape.window="open = false"
+                @scroll.window="open = false"
+              >
+                <button
+                  type="button"
+                  aria-label="Открыть меню"
+                  class="h-4.5 flex-base gap-1 hover:text-brand-blue smooth"
+                  @click="open = !open"
+                  :aria-expanded="open"
+                  aria-haspopup="true"
+                  aria-controls="nav-more-links-menu"
+                >
+                  <svg
+                    width="23"
+                    height="9"
+                    viewBox="0 0 23 9"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle cx="2.5" cy="4.5" r="2.5" fill="currentColor" />
+                    <circle cx="11.5" cy="4.5" r="2.5" fill="currentColor" />
+                    <circle cx="20.5" cy="4.5" r="2.5" fill="currentColor" />
+                  </svg>
+                </button>
+
+                <div
+                  id="nav-more-links-menu"
+                  x-cloak
+                  x-show="open"
+                  x-transition
+                  @click.outside="open = false"
+                  class="absolute top-full left-0 z-50 min-w-40 overflow-hidden rounded-brand-md border shadow-lg"
+                  :class="
+                      (scrolled ? 'mt-8.5' : 'mt-2') +
+                      (firstHeroDark && !scrolled
+                        ? ' border-white/20 bg-brand-black text-white'
+                        : ' border-brand-gray-20 bg-white text-brand-black')
+                    "
+                >
+                  <ul class="text-sm/3.5">
+                    <li
+                      class="hover:bg-brand-gray-20 hover:text-brand-blue px-3.75 py-2.5"
+                    >
+                      <a href="#" @click="open = false" class="block"
+                        >Клиенты</a
+                      >
+                    </li>
+                    <li
+                      class="hover:bg-brand-gray-20 hover:text-brand-blue px-3.75 py-2.5"
+                    >
+                      <a href="#" @click="open = false" class="block">Блог</a>
+                    </li>
+                    <li
+                      class="hover:bg-brand-gray-20 hover:text-brand-blue px-3.75 py-2.5"
+                    >
+                      <a href="#" @click="open = false" class="block"
+                        >Контакты</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+
+            <li :class="scrolled ? 'hidden xl:block' : 'hidden lg:block'">
+              <a href="/clients" class="hover:text-brand-blue">Клиенты</a>
+            </li>
+            <li :class="scrolled ? 'hidden xl:block' : 'hidden lg:block'">
+              <a href="/blogs" class="hover:text-brand-blue">Блог</a>
+            </li>
+            <li :class="scrolled ? 'hidden xl:block' : 'hidden lg:block'">
+              <a href="/contacts" class="hover:text-brand-blue"
+                >Контакты</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- Address strip: md-plus–lg; phone always visible; rest hide when scrolled under lg -->
+        <div
+          class="hidden md-plus:flex lg:hidden gap-5 text-xs flex-wrap items-start"
+        >
+          <div
+            class="flex gap-5 flex-wrap"
+            :class="{ 'md-plus:!hidden': scrolled && !wideLg }"
+          >
+            <!-- Socials -->
+            <div class="space-y-1.25">
+              <span class="text-brand-gray-60">Связаться</span>
+              <ul class="flex-base gap-2">
+                <li>
+                  <a
+                    href="/"
+                    :class="
+                        firstHeroDark && !scrolled
+                          ? 'text-white'
+                          : 'text-brand-black'
+                      "
+                  >
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <g clip-path="url(#clip0_11336_3665)">
+                        <path
+                          d="M10 19C14.9706 19 19 14.9706 19 10C19 5.02944 14.9706 1 10 1C5.02944 1 1 5.02944 1 10C1 14.9706 5.02944 19 10 19Z"
+                          fill="currentColor"
+                        />
+                        <path
+                          fill-rule="evenodd"
+                          clip-rule="evenodd"
+                          d="M5.07523 9.90496C7.69891 8.76187 9.44845 8.00827 10.3238 7.64417C12.8232 6.60458 13.3426 6.424 13.6811 6.41803C13.7555 6.41672 13.922 6.43517 14.0298 6.52267C14.1209 6.59655 14.1459 6.69635 14.1579 6.7664C14.1699 6.83645 14.1848 6.99602 14.173 7.1207C14.0375 8.54381 13.4515 11.9973 13.1533 13.5912C13.0272 14.2657 12.7787 14.4918 12.5383 14.5139C12.0156 14.562 11.6187 14.1685 11.1125 13.8367C10.3204 13.3175 9.87291 12.9942 9.10402 12.4876C8.21544 11.902 8.79147 11.5802 9.29787 11.0542C9.4304 10.9165 11.7332 8.82198 11.7778 8.63197C11.7833 8.60821 11.7885 8.51963 11.7359 8.47285C11.6833 8.42608 11.6056 8.44207 11.5495 8.4548C11.4701 8.47283 10.2047 9.30922 7.75329 10.964C7.39411 11.2106 7.06877 11.3308 6.77728 11.3245C6.45593 11.3175 5.83779 11.1428 5.37827 10.9934C4.81464 10.8102 4.36668 10.7133 4.40569 10.4022C4.42601 10.2401 4.64919 10.0744 5.07523 9.90496Z"
+                          :fill="
+                              firstHeroDark && !scrolled ? '#090207' : 'white'
+                            "
+                        />
+                      </g>
+                      <defs>
+                        <clipPath id="clip0_11336_3665">
+                          <rect
+                            width="18"
+                            height="18"
+                            fill="white"
+                            transform="translate(1 1)"
+                          />
+                        </clipPath>
+                      </defs>
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/"
+                    :class="
+                        firstHeroDark && !scrolled
+                          ? 'text-white'
+                          : 'text-brand-black'
+                      "
+                  >
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M10.0004 1.05078H9.99591C5.06256 1.05078 1.05078 5.05364 1.05078 9.97578C1.05078 11.9281 1.68157 13.7377 2.75414 15.2069L1.63907 18.5226L5.07822 17.4259C6.49302 18.3608 8.18072 18.9008 10.0004 18.9008C14.9337 18.9008 18.9455 14.8968 18.9455 9.97578C18.9455 5.05476 14.9337 1.05078 10.0004 1.05078Z"
+                        fill="currentColor"
+                      />
+                      <path
+                        d="M15.2077 13.654C14.9918 14.262 14.1351 14.7662 13.4518 14.9135C12.9843 15.0128 12.3736 15.092 10.318 14.2419C7.68854 13.1553 5.99525 10.49 5.86328 10.3171C5.7369 10.1442 4.80078 8.90586 4.80078 7.62512C4.80078 6.34438 5.45282 5.72075 5.71565 5.453C5.9315 5.23322 6.28828 5.13281 6.63052 5.13281C6.74124 5.13281 6.84078 5.13839 6.93025 5.14285C7.19308 5.15401 7.32506 5.16963 7.49841 5.58353C7.71427 6.10229 8.23993 7.38303 8.30256 7.51467C8.36631 7.64632 8.43006 7.82482 8.34058 7.99774C8.2567 8.17624 8.18289 8.25545 8.05091 8.40717C7.91894 8.5589 7.79368 8.67492 7.6617 8.8378C7.54091 8.97949 7.40447 9.13121 7.55657 9.39338C7.70868 9.64998 8.23433 10.5057 9.00828 11.1929C10.007 12.0798 10.8168 12.3632 11.1064 12.4837C11.3223 12.5729 11.5795 12.5517 11.7372 12.3844C11.9374 12.1691 12.1846 11.8121 12.4362 11.4606C12.6152 11.2085 12.8411 11.1773 13.0782 11.2665C13.3198 11.3502 14.5981 11.9805 14.861 12.111C15.1238 12.2427 15.2972 12.3052 15.3609 12.4156C15.4235 12.5261 15.4235 13.0448 15.2077 13.654Z"
+                        :fill="
+                            firstHeroDark && !scrolled ? '#090207' : 'white'
+                          "
+                      />
+                    </svg>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Sales Department Phone (always visible md-plus–lg, any scroll) -->
+          <div class="shrink-0 space-y-1.25">
+            <span class="text-brand-gray-60">Отдел продаж</span>
+            <a href="tel:+78123857484" class="block hover:text-brand-blue"
+              >+7 (812) 385-74-84</a
+            >
+          </div>
+
+          <div
+            class="flex gap-5 flex-wrap"
+            :class="{ 'md-plus:!hidden': scrolled && !wideLg }"
+          >
+            <!-- Working Hours -->
+            <div class="space-y-1.25">
+              <span class="text-brand-gray-60">Время работы</span>
+              <span class="block">пн-пт с 9:00 до 18:00</span>
+            </div>
+
+            <!-- Address -->
+            <div class="space-y-1.25">
+              <span class="text-brand-gray-60">Адрес</span>
+              <a href="/" class="block hover:text-brand-blue"
+                >Санкт-Петербург, Большая Посадская, д. 16, офис 400</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- CTAs + language (CTAs use x-show so they take no space at top) -->
+        <div class="flex shrink-0 items-center gap-1">
+          <div x-show="scrolled" class="flex flex-wrap items-center gap-1">
+            <button type="button" class="button-main-sm">
+              <span class="button__label">Рассчитать стоимость</span>
+            </button>
+            <button
+              type="button"
+              class="md-plus:hidden lg:block button-main-outline-sm"
+            >
+              <span class="button__label">Заказать звонок</span>
+            </button>
+          </div>
+
+          <!-- Languages (hide md-plus–lg only while scrolled under 1024px) -->
+          <div
+            class="relative shrink-0 font-medium leading-5"
+            :class="
+                scrolled && !wideLg
+                  ? 'md-plus:hidden lg:flex-center'
+                  : 'flex-center'
+              "
+          >
+            <div
+              x-data="{ open: false, current: 'RU' }"
+              @keydown.escape.window="open = false"
+            >
+              <button
+                type="button"
+                class="w-16 h-10.5 hover:text-brand-blue smooth"
+                @click="open = !open"
+                :aria-expanded="open"
+                aria-haspopup="true"
+                aria-controls="nav-lang-menu"
+                aria-label="Выбор языка"
+              >
+                <span x-text="current"></span>
+              </button>
+
+              <div
+                id="nav-lang-menu"
+                x-cloak
+                x-show="open"
+                x-transition
+                @click.outside="open = false"
+                class="absolute top-full right-0 z-50 min-w-25 overflow-hidden rounded-brand-md border shadow-lg"
+                :class="
+                    (scrolled ? 'mt-6' : 'mt-1') +
+                    (firstHeroDark && !scrolled
+                      ? ' border-white/20 bg-brand-black text-white'
+                      : ' border-brand-gray-20 bg-white text-brand-black')
+                  "
+              >
+                <ul class="text-sm/3.5">
+                  <li
+                    class="px-3.75 py-2.5 hover:bg-brand-gray-20 hover:text-brand-blue"
+                    :class="{ 'text-brand-blue': current === 'RU' }"
+                  >
+                    <a
+                      href="#"
+                      class="block"
+                      hreflang="ru"
+                      lang="ru"
+                      @click.prevent="current = 'RU'; open = false"
+                      >RU</a
+                    >
+                  </li>
+                  <li
+                    class="px-3.75 py-2.5 hover:bg-brand-gray-20 hover:text-brand-blue"
+                    :class="{ 'text-brand-blue': current === 'ENG' }"
+                  >
+                    <a
+                      href="#"
+                      class="block"
+                      hreflang="en"
+                      lang="en"
+                      @click.prevent="current = 'ENG'; open = false"
+                      >ENG</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Secondary nav (lg+, secondary pages only) -->
+    <div
+      x-show="isSecondaryPage && wideLg"
+      x-cloak
+      class="hidden lg:flex items-center w-full gap-4 xl:gap-6 pt-4 pb-5"
+    >
+      <a
+        href="/"
+        class="flex h-5.75 w-19.5 shrink-0 items-center justify-start"
+      >
+        <img
+          :src="firstHeroDark && !scrolled ? '/assets/svgs/logo-white.svg' : '/assets/svgs/logo.svg'"
+          alt="I-Line"
+          class="h-5.75 w-19.5 lg:h-6 lg:w-18.75 xl:w-21 xl:h-7 shrink-0 object-contain object-left"
+        />
+      </a>
+      <ul
+        class="m-0 inline-flex min-w-0 flex-1 list-none flex-wrap justify-center gap-4 p-0 font-medium leading-5 xl:gap-5 text-brand-base/4.5 lg:text-base/5"
+      >
+        <li
+          class="relative shrink-0"
+          x-data="{ open: false }"
+          @keydown.escape.window="open = false"
+        >
+          <button
+            type="button"
+            class="flex-base gap-1 hover:text-brand-blue"
+            :class="{ 'text-brand-blue': activePage === 'service' }"
+            @click="open = !open"
+            :aria-expanded="open"
+            aria-haspopup="true"
+            aria-controls="nav-secondary-services-menu-lg"
+          >
+            <span>Услуги</span>
+            <svg
+              class="shrink-0"
+              width="10"
+              height="6"
+              viewBox="0 0 10 6"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              :class="{ 'rotate-180': open }"
+            >
+              <path
+                d="M5.87546 2.7763L8.76192 -5.41181e-08L10 1.19083L5 6L-2.62633e-07 1.19083L1.23808 1.85209e-08L4.12455 2.77631L5.00034 3.53921L5.87546 2.7763Z"
+                fill="currentColor"
+              />
+            </svg>
+          </button>
+          <div
+            id="nav-secondary-services-menu-lg"
+            x-cloak
+            x-show="open"
+            x-transition
+            @click.outside="open = false"
+            class="absolute top-full left-0 z-50 mt-2 min-w-40 overflow-hidden rounded-brand-md border shadow-lg"
+            :class="firstHeroDark && !scrolled ? 'border-white/20 bg-brand-black text-white' : 'border-brand-gray-20 bg-white text-brand-black'"
+          >
+            <ul class="text-sm/3.5">
+              <li
+                class="hover:bg-brand-gray-20 hover:text-brand-blue px-3.75 py-2.5"
+              >
+                <a href="/service" @click="open = false" class="block"
+                  >Разработка</a
+                >
+              </li>
+              <li
+                class="hover:bg-brand-gray-20 hover:text-brand-blue px-3.75 py-2.5"
+              >
+                <a href="/service" @click="open = false" class="block"
+                  >Обслуживание</a
+                >
+              </li>
+              <li
+                class="hover:bg-brand-gray-20 hover:text-brand-blue px-3.75 py-2.5"
+              >
+                <a href="/service" @click="open = false" class="block"
+                  >Виртуализация</a
+                >
+              </li>
+              <li
+                class="hover:bg-brand-gray-20 hover:text-brand-blue px-3.75 py-2.5"
+              >
+                <a href="/service" @click="open = false" class="block"
+                  >Корпоративные данные</a
+                >
+              </li>
+            </ul>
+          </div>
+        </li>
+        <li class="shrink-0">
+          <a
+            href="/pricing"
+            class="hover:text-brand-blue"
+            :class="{ 'text-brand-blue': activePage === 'pricing' }"
+            >Тарифы</a
+          >
+        </li>
+        <li class="shrink-0">
+          <a
+            href="/about"
+            class="hover:text-brand-blue"
+            :class="{ 'text-brand-blue': activePage === 'about' }"
+            >О компании</a
+          >
+        </li>
+        <li
+          class="relative hidden shrink-0 lg:block xl:hidden"
+          x-data="{ open: false }"
+          @keydown.escape.window="open = false"
+          @scroll.window="open = false"
+        >
+          <button
+            type="button"
+            aria-label="Ещё разделы"
+            class="h-4.5 flex-base gap-1 hover:text-brand-blue"
+            :class="{ 'text-brand-blue': ['clients', 'blogs', 'contacts'].includes(activePage) }"
+            @click="open = !open"
+            :aria-expanded="open"
+            aria-haspopup="true"
+            aria-controls="nav-secondary-more-menu"
+          >
+            <svg
+              width="23"
+              height="9"
+              viewBox="0 0 23 9"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <circle cx="2.5" cy="4.5" r="2.5" fill="currentColor" />
+              <circle cx="11.5" cy="4.5" r="2.5" fill="currentColor" />
+              <circle cx="20.5" cy="4.5" r="2.5" fill="currentColor" />
+            </svg>
+          </button>
+          <div
+            id="nav-secondary-more-menu"
+            x-cloak
+            x-show="open"
+            x-transition
+            @click.outside="open = false"
+            class="absolute top-full left-0 z-50 mt-2 min-w-40 overflow-hidden rounded-brand-md border shadow-lg"
+            :class="firstHeroDark && !scrolled ? 'border-white/20 bg-brand-black text-white' : 'border-brand-gray-20 bg-white text-brand-black'"
+          >
+            <ul class="text-sm/3.5">
+              <li
+                class="hover:bg-brand-gray-20 hover:text-brand-blue px-3.75 py-2.5"
+              >
+                <a
+                  href="/clients"
+                  @click="open = false"
+                  class="block"
+                  :class="{ 'text-brand-blue': activePage === 'clients' }"
+                  >Клиенты</a
+                >
+              </li>
+              <li
+                class="hover:bg-brand-gray-20 hover:text-brand-blue px-3.75 py-2.5"
+              >
+                <a
+                  href="/blogs"
+                  @click="open = false"
+                  class="block"
+                  :class="{ 'text-brand-blue': activePage === 'blogs' }"
+                  >Блог</a
+                >
+              </li>
+              <li
+                class="hover:bg-brand-gray-20 hover:text-brand-blue px-3.75 py-2.5"
+              >
+                <a
+                  href="/contacts"
+                  @click="open = false"
+                  class="block"
+                  :class="{ 'text-brand-blue': activePage === 'contacts' }"
+                  >Контакты</a
+                >
+              </li>
+            </ul>
+          </div>
+        </li>
+        <li class="hidden shrink-0 xl:block">
+          <a
+            href="/clients"
+            class="hover:text-brand-blue"
+            :class="{ 'text-brand-blue': activePage === 'clients' }"
+            >Клиенты</a
+          >
+        </li>
+        <li class="hidden shrink-0 xl:block">
+          <a
+            href="/blogs"
+            class="hover:text-brand-blue"
+            :class="{ 'text-brand-blue': activePage === 'blogs' }"
+            >Блог</a
+          >
+        </li>
+        <li class="hidden shrink-0 xl:block">
+          <a
+            href="/contacts"
+            class="hover:text-brand-blue"
+            :class="{ 'text-brand-blue': activePage === 'contacts' }"
+            >Контакты</a
+          >
+        </li>
+      </ul>
+
+      <div class="flex shrink-0 items-center gap-3 xl:gap-4">
+        <div class="hidden max-lg:hidden lg:block shrink-0 space-y-1">
+          <span
+            class="text-xs/3.5 block"
+            :class="
+                  scrolled || !firstHeroDark
+                    ? 'text-brand-gray-60'
+                    : 'text-white/60'
+                "
+            >Отдел продаж</span
+          >
+          <a
+            href="tel:+78123857484"
+            class="block text-sm/4.5 font-medium whitespace-nowrap hover:text-brand-blue"
+            >+7 (812) 385-74-84</a
+          >
+        </div>
+        <a
+          href="/pricing"
+          class="button-main-sm h-10.5 shrink-0 whitespace-nowrap"
+        >
+          <span class="button__label">Рассчитать стоимость</span>
+        </a>
+        <div
+          class="relative shrink-0"
+          x-data="{ open: false, current: 'RU' }"
+          @keydown.escape.window="open = false"
+        >
+          <button
+            type="button"
+            class="h-10.5 rounded-brand-lg px-3 text-sm font-medium"
+            :class="
+                  firstHeroDark && !scrolled
+                    ? 'bg-white/10 text-white hover:bg-white/15'
+                    : 'bg-brand-gray-20 text-brand-black hover:bg-brand-gray-20/80'
+                "
+            @click="open = !open"
+            :aria-expanded="open"
+            aria-haspopup="true"
+            aria-controls="nav-secondary-lang-menu"
+            aria-label="Выбор языка"
+          >
+            <span x-text="current === 'ENG' ? 'EN' : 'RU'"></span>
+          </button>
+          <div
+            id="nav-secondary-lang-menu"
+            x-cloak
+            x-show="open"
+            x-transition
+            @click.outside="open = false"
+            class="absolute top-full right-0 z-50 mt-2 min-w-25 overflow-hidden rounded-brand-md border shadow-lg"
+            :class="
+                  firstHeroDark && !scrolled
+                    ? 'border-white/20 bg-brand-black text-white'
+                    : 'border-brand-gray-20 bg-white text-brand-black'
+                "
+          >
+            <ul class="text-sm/3.5">
+              <li
+                class="px-3.75 py-2.5 hover:bg-brand-gray-20 hover:text-brand-blue"
+                :class="{ 'text-brand-blue': current === 'RU' }"
+              >
+                <a
+                  href="#"
+                  class="block"
+                  hreflang="ru"
+                  lang="ru"
+                  @click.prevent="current = 'RU'; open = false"
+                  >RU</a
+                >
+              </li>
+              <li
+                class="px-3.75 py-2.5 hover:bg-brand-gray-20 hover:text-brand-blue"
+                :class="{ 'text-brand-blue': current === 'ENG' }"
+              >
+                <a
+                  href="#"
+                  class="block"
+                  hreflang="en"
+                  lang="en"
+                  @click.prevent="current = 'ENG'; open = false"
+                  >EN</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile menu (below md-plus) -->
+  <div
+    x-cloak
+    x-show="mobileMenuOpen"
+    x-transition:enter="transition ease-out duration-300"
+    x-transition:enter-start="opacity-0"
+    x-transition:enter-end="opacity-100"
+    x-transition:leave="transition ease-in duration-200"
+    x-transition:leave-start="opacity-100"
+    x-transition:leave-end="opacity-0"
+    class="md-plus:hidden fixed inset-0 z-60 flex flex-col bg-brand-black text-white overflow-hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Мобильное меню"
+    @keydown.escape.window="closeMobileMenu()"
+  >
+    <!-- Mob Menu Gradient -->
+    <img
+      src="/assets/svgs/footer-gradient-mobile.svg"
+      alt=""
+      class="pointer-events-none absolute bottom-0 right-0 w-full max-w-none"
+    />
+
+    <!-- Mob Menu Header -->
+    <div class="relative z-10 flex-between gap-3 px-4 py-1 shrink-0">
+      <!-- Logo -->
+      <a href="/" @click="closeMobileMenu()">
+        <img
+          src="/assets/svgs/logo-white.svg"
+          alt="I-Line"
+          class="w-19.5 h-5.75 shrink-0 object-contain object-left"
+        />
+      </a>
+      <div class="flex-base gap-2.5 shrink-0">
+        <!--  Call Button -->
+        <button type="button" class="button-main-sm h-10 whitespace-nowrap">
+          <span class="button__label">Заказать звонок</span>
+        </button>
+        <!--  Close Button -->
+        <button
+          type="button"
+          class="shrink-0"
+          aria-label="Закрыть меню"
+          @click="closeMobileMenu()"
+        >
+          <svg
+            width="40"
+            height="40"
+            viewBox="0 0 40 40"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <g clip-path="url(#clip0_mobile_menu_close)">
+              <path
+                d="M9.22565 9.22504L20.0006 20M30.7756 30.775L20.0006 20M20.0006 20L9.22565 30.775M20.0006 20L30.7756 9.22504"
+                stroke="white"
+                stroke-width="2.5"
+              />
+            </g>
+            <defs>
+              <clipPath id="clip0_mobile_menu_close">
+                <rect width="40" height="40" fill="white" />
+              </clipPath>
+            </defs>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div
+      class="relative z-10 flex-1 overflow-y-auto overscroll-contain px-4 pb-8"
+    >
+      <!-- Links -->
+      <nav aria-label="Мобильная навигация" class="mt-18">
+        <ul class="space-y-9 p4-medium">
+          <li>
+            <button
+              type="button"
+              class="flex-base gap-2 w-full smooth"
+              :class="mobileServicesOpen ? 'text-brand-blue' : 'text-white'"
+              :aria-expanded="mobileServicesOpen"
+              @click="toggleMobileServices()"
+            >
+              <span>Услуги</span>
+              <svg
+                class="shrink-0 smooth"
+                width="14"
+                height="8"
+                viewBox="0 0 10 6"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                :class="{ 'rotate-180': mobileServicesOpen }"
+              >
+                <path
+                  d="M5.87546 2.7763L8.76192 -5.41181e-08L10 1.19083L5 6L-2.62633e-07 1.19083L1.23808 1.85209e-08L4.12455 2.77631L5.00034 3.53921L5.87546 2.7763Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </button>
+            <ul
+              x-show="mobileServicesOpen"
+              x-transition
+              class="mt-4 space-y-6 p2-medium"
+            >
+              <li>
+                <a
+                  href="/service"
+                  class="block smooth hover:text-brand-blue"
+                  @click="closeMobileMenu()"
+                  >Обслуживание компьютеров</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/service"
+                  class="block smooth hover:text-brand-blue"
+                  @click="closeMobileMenu()"
+                  >Обслуживание серверов</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/service"
+                  class="block smooth hover:text-brand-blue"
+                  @click="closeMobileMenu()"
+                  >Виртуализация</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/service"
+                  class="block smooth hover:text-brand-blue"
+                  @click="closeMobileMenu()"
+                  >Корпоративные данные</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/service"
+                  class="block smooth hover:text-brand-blue"
+                  @click="closeMobileMenu()"
+                  >Удалённый доступ</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/service"
+                  class="block smooth hover:text-brand-blue"
+                  @click="closeMobileMenu()"
+                  >Администрирование сети</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/service"
+                  class="block smooth hover:text-brand-blue"
+                  @click="closeMobileMenu()"
+                  >IP-телефония</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/service"
+                  class="block smooth hover:text-brand-blue"
+                  @click="closeMobileMenu()"
+                  >Корпоративная почта</a
+                >
+              </li>
+            </ul>
+          </li>
+          <li>
+            <a
+              href="/pricing"
+              class="block smooth hover:text-brand-blue"
+              @click="closeMobileMenu()"
+              >Тарифы</a
+            >
+          </li>
+          <li>
+            <a
+              href="/about"
+              class="block smooth hover:text-brand-blue"
+              @click="closeMobileMenu()"
+              >О компании</a
+            >
+          </li>
+          <li>
+            <a
+              href="/clients"
+              class="block smooth hover:text-brand-blue"
+              @click="closeMobileMenu()"
+              >Клиенты</a
+            >
+          </li>
+          <li>
+            <a
+              href="/blogs"
+              class="block smooth hover:text-brand-blue"
+              @click="closeMobileMenu()"
+              >Блог</a
+            >
+          </li>
+          <li>
+            <a
+              href="/contacts"
+              class="block smooth hover:text-brand-blue"
+              @click="closeMobileMenu()"
+              >Контакты</a
+            >
+          </li>
+        </ul>
+      </nav>
+
+      <div class="mt-15 grid grid-cols-2 gap-x-3 gap-y-10">
+        <!-- Technical Support -->
+        <div class="space-y-5">
+          <p class="text-brand-gray-60 p1">
+            Техническая <br />
+            поддержка:
+          </p>
+          <ul class="space-y-4.5 leading-4.5 font-medium">
+            <li>
+              <a
+                href="/"
+                class="smooth hover:text-brand-blue"
+                @click="closeMobileMenu()"
+                >Клиентский портал</a
+              >
+            </li>
+            <li>
+              <a
+                href="mailto:help@iline.pro"
+                class="smooth hover:text-brand-blue"
+                >help@iline.pro</a
+              >
+            </li>
+            <li>
+              <a href="tel:+78123857484" class="smooth hover:text-brand-blue"
+                >+7 (812) 385-74-84</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- Sales Department -->
+        <div class="space-y-5">
+          <p class="text-brand-gray-60 p1">Отдел продаж:</p>
+          <ul class="space-y-4.5 leading-4.5 font-medium">
+            <li>
+              <a
+                href="mailto:sales@iline.pro"
+                class="smooth hover:text-brand-blue"
+                >sales@iline.pro</a
+              >
+            </li>
+            <li>
+              <a href="tel:+78123857484" class="smooth hover:text-brand-blue"
+                >+7 (812) 385-74-84</a
+              >
+            </li>
+            <li class="text-brand-gray-60 font-normal">
+              пн-пт с 9:00 до 18:00
+            </li>
+          </ul>
+        </div>
+
+        <!-- Address -->
+        <div class="space-y-5">
+          <p class="text-brand-gray-60 p1">Наш адрес:</p>
+          <a
+            href="/"
+            class="block font-medium smooth hover:text-brand-blue"
+            @click="closeMobileMenu()"
+            >Санкт-Петербург, Большая Посадская, д. 16, офис 400</a
+          >
+        </div>
+
+        <!-- Contact Us -->
+        <div class="space-y-5">
+          <p class="text-brand-gray-60 p1">Связаться с нами:</p>
+          <ul class="space-y-4.5 leading-4.5 font-medium">
+            <li>
+              <a
+                href="/"
+                class="flex-base gap-2 smooth hover:text-brand-blue"
+                @click="closeMobileMenu()"
+              >
+                <img
+                  src="/assets/svgs/telegram-white.svg"
+                  alt=""
+                  class="size-5 shrink-0"
+                />
+                <span>Telegram</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="/"
+                class="flex-base gap-2 smooth hover:text-brand-blue"
+                @click="closeMobileMenu()"
+              >
+                <img
+                  src="/assets/svgs/whatsapp-white.svg"
+                  alt=""
+                  class="size-5 shrink-0"
+                />
+                <span>WhatsApp</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div
+        class="relative mt-8 w-fit"
+        @keydown.escape.window="mobileLangOpen = false"
+      >
+        <button
+          type="button"
+          class="text-brand-base/4.5 font-medium bg-white text-brand-black rounded-brand-lg smooth py-2.5 px-3"
+          @click="mobileLangOpen = !mobileLangOpen"
+          :aria-expanded="mobileLangOpen"
+          aria-haspopup="listbox"
+          aria-controls="mobile-lang-menu"
+          aria-label="Выбор языка"
+        >
+          <span x-text="mobileLang"></span>
+        </button>
+
+        <div
+          id="mobile-lang-menu"
+          x-cloak
+          x-show="mobileLangOpen"
+          x-transition
+          @click.outside="mobileLangOpen = false"
+          class="absolute bottom-full left-0 z-50 mb-2 min-w-25 overflow-hidden rounded-brand-md border border-brand-gray-20 bg-white text-brand-black shadow-lg"
+          role="listbox"
+          aria-label="Языки"
+        >
+          <ul class="text-sm/4.5">
+            <li
+              class="px-3.75 py-2.5 smooth hover:bg-brand-gray-20 hover:text-brand-blue"
+              :class="{ 'text-brand-blue': mobileLang === 'RU' }"
+            >
+              <button
+                type="button"
+                class="block w-full text-left"
+                @click="mobileLang = 'RU'; mobileLangOpen = false"
+              >
+                RU
+              </button>
+            </li>
+            <li
+              class="px-3.75 py-2.5 smooth hover:bg-brand-gray-20 hover:text-brand-blue"
+              :class="{ 'text-brand-blue': mobileLang === 'ENG' }"
+            >
+              <button
+                type="button"
+                class="block w-full text-left"
+                @click="mobileLang = 'ENG'; mobileLangOpen = false"
+              >
+                ENG
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

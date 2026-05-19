@@ -1,0 +1,24 @@
+<section
+  id="why-us"
+  class="{{ if variant == 'service' }}pb-20 md:pb-30 lg:pb-39{{ else }}py-20 sm:pt-21 sm:pb-30 lg:pt-40 lg:pb-39{{ /if }}"
+>
+  <div class="container-base">
+    <div
+      class="{{ if variant == 'service' }}space-y-6.25{{ else }}space-y-5 sm:space-y-6.25{{ /if }}"
+    >
+      <h6 class="suptitle">Почему мы?</h6>
+      <h2>
+        <span class="text-blue-gradient">Получите полноценный ИТ-отдел</span>,
+        который позаботится о безопасности и эффективности вашего бизнеса
+      </h2>
+    </div>
+
+    <div
+      class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-x-4 sm:gap-y-11 lg:gap-5 mt-10 sm:mt-15 lg:mt-20"
+    >
+      {{ if items }} {{ items }} {{ partial:components/cards/why_us_card }} {{
+      /items }} {{ else }} {{ partial:components/partials/why_us_items_static }}
+      {{ /if }}
+    </div>
+  </div>
+</section>

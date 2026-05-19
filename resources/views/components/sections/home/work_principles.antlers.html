@@ -1,0 +1,40 @@
+<section id="work-principles" class="bg-brand-black py-30 lg:py-35">
+  <div class="container-base">
+    <!-- Title -->
+    <div class="flex flex-col gap-5 sm:gap-6 lg:gap-6.25">
+      <h6 class="suptitle">Принципы работы</h6>
+      <h2 class="max-w-296.25 text-white">
+        Решаем все проблемы
+        <span class="text-blue-gradient">быстро </span> <br />
+        <span class="text-blue-gradient">и качественно</span>, ведь нам
+        <br />
+        нравится то, что мы делаем.
+      </h2>
+    </div>
+
+    <button type="button" class="button-main mt-10 lg:mt-12.5">
+      Получить КП
+    </button>
+
+    <!-- Principles Grid -->
+    <div class="grid sm:grid-cols-2 gap-2.5 text-white mt-15 lg:mt-20">
+      {{ if principles }} {{ principles }} {{
+      partial:components/cards/principle_card }} {{ /principles }} {{ else }} {{
+      partial:components/cards/principle_card title="Честность и экономия"
+      description_desktop="Вы получаете целый штат специалистов разного профиля.
+      Для вас это означает, что невыполнимых задач не существует, мы решаем
+      любые вопросы." description_mobile="Обеспечиваем непрерывность бизнес
+      процессов с разумной экономией для вас." stat_1_value="8 лет"
+      stat_1_label="качественного обслуживания" stat_2_value="12 профи"
+      stat_2_label="наша команда" }} {{ partial:components/cards/principle_card
+      title="Честность и экономия" description_desktop="Для нас важно, чтобы у
+      вас всё работало без сбоя, поэтому мы постоянно повышаем квалификацию
+      своих специалистов." description_mobile="Погружаемся в работу, чтобы
+      выполнить задачу сразу и без доработок." }} {{
+      partial:components/cards/principle_card title="Современные технологии"
+      description_desktop="Используем самые новые технологии для обслуживания,
+      мониторинга и развития вашего бизнеса." description_mobile="Общаемся с
+      вами на просто языке, но думаем на языке компьютеров." }} {{ /if }}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,32 @@
+<div class="min-h-65 space-y-5 bg-brand-gray-20 rounded-brand-2xl p-5 sm:p-7.5">
+  <div
+    class="flex-base {{ if tags_layout == 'compact' }}gap-1.25{{ else }}gap-x-1.25 gap-y-2.5 flex-wrap{{ /if }} text-brand-sm/3.25 font-medium text-brand-blue"
+  >
+    {{ if tags }} {{ tags }}
+    <span
+      class="ring-2 ring-brand-blue rounded-full {{ if tags_layout == 'compact' }}py-2 px-3{{ else }}py-1.25 px-3 sm:py-2 sm:px-3{{ /if }}"
+      >{{ tag }}</span
+    >
+    {{ /tags }} {{ else }} {{ if tag_1 }}
+    <span
+      class="ring-2 ring-brand-blue rounded-full {{ if tags_layout == 'compact' }}py-2 px-3{{ else }}py-1.25 px-3 sm:py-2 sm:px-3{{ /if }}"
+      >{{ tag_1 }}</span
+    >
+    {{ /if }} {{ if tag_2 }}
+    <span
+      class="ring-2 ring-brand-blue rounded-full py-1.25 px-3 sm:py-2 sm:px-3"
+      >{{ tag_2 }}</span
+    >
+    {{ /if }} {{ if tag_3 }}
+    <span
+      class="ring-2 ring-brand-blue rounded-full py-1.25 px-3 sm:py-2 sm:px-3"
+      >{{ tag_3 }}</span
+    >
+    {{ /if }} {{ /if }}
+  </div>
+
+  <div class="space-y-2.5">
+    <p class="p2-medium">{{ title }}</p>
+    <p class="p1 text-brand-gray-100">{{ description }}</p>
+  </div>
+</div>

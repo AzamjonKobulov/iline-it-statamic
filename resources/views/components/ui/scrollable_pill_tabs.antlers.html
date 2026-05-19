@@ -1,0 +1,85 @@
+{{# Scrollable pill tab strip (Alpine parent must include
+scrollableTabStripCore). Props: strip_ref — x-ref on the scroll container (e.g.
+filterTabsStrip) items_loop — x-for expression (e.g. "item in filterTabItems")
+item_key — :key expression (e.g. "item.id" or "index") label_expr — x-text
+expression (e.g. "item.label" or "label") active_expr — active tab test (e.g.
+"tab === item.id") select_expr — @click handler (e.g.
+"selectFilterTab(item.id)") scroll_expr — scroll arrow @click (e.g.
+"scrollFilterTabs()") inactive_classes — classes when tab is inactive aria_label
+— optional; enables role="tablist" + aria-label tab_role — set to "true" for
+role="tab" + :aria-selected on buttons strip_min_h — min height class on strip
+(default min-h-12) #}} {{ if aria_label }}
+<div
+  class="relative w-fit max-w-full bg-brand-gray-20 rounded-full overflow-hidden p-1.25"
+  role="tablist"
+  aria-label="{{ aria_label }}"
+  x-init="$nextTick(() => updateTabStripOverflow())"
+  @resize.window="$nextTick(() => updateTabStripOverflow())"
+>
+  {{ else }}
+  <div
+    class="relative w-fit max-w-full bg-brand-gray-20 rounded-full overflow-hidden p-1.25"
+    x-init="$nextTick(() => updateTabStripOverflow())"
+    @resize.window="$nextTick(() => updateTabStripOverflow())"
+  >
+    {{ /if }}
+    <div
+      x-ref="{{ strip_ref }}"
+      class="flex items-center gap-1.25 {{ if strip_min_h }}{{ strip_min_h }}{{ else }}min-h-12{{ /if }} w-max max-w-full overflow-x-auto scroll-smooth whitespace-nowrap touch-pan-x select-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-full"
+      :class="[
+      tabStripOverflow && 'pr-14',
+      tabStripOverflow && 'cursor-grab',
+    ]"
+      @pointerdown="onTabStripPointerDown($event)"
+      @pointermove.window="onTabStripPointerMove($event)"
+      @pointerup.window="onTabStripPointerUp($event)"
+      @pointercancel.window="onTabStripPointerUp($event)"
+      @scroll="updateTabStripOverflow()"
+    >
+      <template x-for="{{ items_loop }}" :key="{{ item_key }}">
+        {{ if tab_role == 'true' }}
+        <button
+          type="button"
+          role="tab"
+          :aria-selected="{{ active_expr }}"
+          data-no-busy
+          class="h-11.5 sm:h-12 p1-medium rounded-full shrink-0"
+          :class="({{ active_expr }}) ? 'button-main' : '{{ inactive_classes }}'"
+          @click="{{ select_expr }}"
+          x-text="{{ label_expr }}"
+        ></button>
+        {{ else }}
+        <button
+          type="button"
+          data-no-busy
+          class="h-11.5 sm:h-12 p1-medium rounded-full shrink-0"
+          :class="({{ active_expr }}) ? 'button-main' : '{{ inactive_classes }}'"
+          @click="{{ select_expr }}"
+          x-text="{{ label_expr }}"
+        ></button>
+        {{ /if }}
+      </template>
+    </div>
+
+    <button
+      type="button"
+      title="Прокрутка списка вкладок"
+      class="h-full w-16 shrink-0 flex-end bg-linear-to-l from-white to-white/0 absolute top-0 right-0 z-10 pointer-events-auto"
+      x-show="tabStripOverflow"
+      x-cloak
+      :aria-label="
+      tabStripAtEnd
+        ? 'Вернуться к началу вкладок'
+        : 'Показать следующие вкладки'
+    "
+      @click="{{ scroll_expr }}"
+    >
+      <span class="sr-only">Прокрутка списка вкладок</span>
+      <img
+        src="/assets/svgs/arrow-faq.svg"
+        alt=""
+        class="pointer-events-none smooth transition-transform"
+        :class="tabStripAtEnd ? '-rotate-90' : 'rotate-90'"
+      />
+    </button>
+  </div>

@@ -1,0 +1,29 @@
+<section
+  id="articles-of-company"
+  class="overflow-hidden pb-20 md:pb-30 lg:pb-40"
+>
+  <div class="container-base">
+    <h3>Статьи нашей компании</h3>
+
+    <div class="mt-12.5">
+      <div class="swiper company-articles-swiper overflow-visible!">
+        <div class="swiper-wrapper">
+          {{ if articles }} {{ articles }} {{ if type == 'view_all' }} {{
+          partial:components/cards/article_view_all_slide }} {{ else }} {{
+          partial:components/cards/article_card layout="slide" }} {{ /if }} {{
+          /articles }} {{ else }} {{
+          partial:components/partials/home_articles_static }} {{ /if }}
+        </div>
+      </div>
+
+      <div
+        class="company-articles-swiper-progress-mobile relative w-full overflow-hidden bg-brand-gray-20 mt-10 py-0.5 md:hidden"
+        aria-hidden="true"
+      >
+        <div
+          class="company-articles-swiper-progress__bar h-1 w-full origin-left bg-brand-blue will-change-transform transition-transform duration-300 ease-out"
+        ></div>
+      </div>
+    </div>
+  </div>
+</section>

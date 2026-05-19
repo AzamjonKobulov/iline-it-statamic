@@ -1,0 +1,37 @@
+<section id="value" class="py-20 md:py-30 lg:pt-40 lg:pb-30">
+  <div
+    class="container-base flex flex-col-reverse lg:flex-row lg:justify-between lg:items-stretch gap-10 xl:gap-24.75"
+  >
+    <div class="w-full xl:max-w-133 rounded-brand-2xl overflow-hidden">
+      <img
+        src="/assets/images/we-value.webp"
+        alt="We Value"
+        class="size-full object-cover"
+      />
+    </div>
+
+    <!-- Text Content -->
+    <div
+      class="w-full xl:flex-1 flex flex-col justify-between items-stretch space-y-6.25"
+    >
+      <div class="space-y-6 md:space-y-7.5">
+        <h3>Мы дорожим своей репутацией</h3>
+        <p class="p3">
+          Как аутсорсинговая компания мы понимаем насколько важно для бизнеса
+          <span class="text-blue-gradient"
+            >соблюдение коммерческой тайны, а также выполнение поставленных
+            задач</span
+          >
+          в срок и с постоянным качеством.
+        </p>
+      </div>
+
+      <!-- Cards -->
+      <div class="grid sm:grid-cols-2 gap-7 sm:gap-5">
+        {{ if items }} {{ items }} {{
+        partial:components/cards/value_highlight_card }} {{ /items }} {{ else }}
+        {{ partial:components/partials/value_items_static }} {{ /if }}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+<section id="benefits" class="py-20 md:pb-30 lg:pb-40">
+  <div class="container-base">
+    <!-- Title -->
+    <div class="space-y-5 md:space-y-6.25">
+      <h6 class="suptitle">ПРЕИМУЩЕСТВА ИТ-АУТСОРСИНГА</h6>
+      <h2>
+        <span class="text-blue-gradient">Выходите на новый уровень</span
+        > качества обслуживания
+      </h2>
+    </div>
+
+    <!-- Benefits Cards -->
+    <div
+      class="grid sm:grid-cols-2 md-plus:grid-cols-4 gap-7 md:gap-5 mt-10 md:mt-15 lg:mt-20"
+    >
+      {{ if benefits }} {{ benefits }} {{
+      partial:components/cards/benefit_card_service }} {{ /benefits }} {{ else
+      }} {{ partial:components/cards/benefit_card_service
+      icon="/assets/svgs/service-benefit-1.svg" title="Управление заявками"
+      description="Мы регистрируем все заявки и контролируем их исполнение. Вы
+      всегда можете проверить сроки и статусы задач." }} {{
+      partial:components/cards/benefit_card_service
+      icon="/assets/svgs/service-benefit-2.svg" title="Быстрая помощь"
+      description="Экономим ваше время при обращении к нам. Безопасно решаем IT
+      проблемы в режиме онлайн." }} {{
+      partial:components/cards/benefit_card_service
+      icon="/assets/svgs/service-benefit-3.svg" title="Система хранения паролей"
+      description="Храним все пароли в специальной системе, которая находится в
+      защищённом закрытом контуре." }} {{
+      partial:components/cards/benefit_card_service
+      icon="/assets/svgs/service-benefit-4.svg" title="База знаний"
+      description="Ведем и постоянно обновляем документацию и схемы по компании,
+      что повышает эффективность клиентской поддержки." }} {{ /if }}
+    </div>
+  </div>
+</section>

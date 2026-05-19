@@ -1,0 +1,417 @@
+@import "tailwindcss";
+
+/* Scan Antlers templates and content so utilities are included in the build */
+@source "../views";
+@source "../../content";
+
+@font-face {
+    font-family: "Suisse Int'l";
+    src: url("../fonts/SuisseIntl-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Suisse Int'l";
+    src: url("../fonts/SuisseIntl-Medium.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Suisse Int'l";
+    src: url("../fonts/SuisseIntl-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@theme {
+    --breakpoint-3xs: 320px;
+    --breakpoint-2xs: 375px;
+    --breakpoint-xs: 425px;
+    --breakpoint-sm: 640px;
+    --breakpoint-md: 768px;
+    --breakpoint-md-plus: 899px;
+    --breakpoint-lg: 1024px;
+    --breakpoint-xl: 1280px;
+    --breakpoint-2xl: 1440px;
+
+    --max-width-base: 1272px;
+    --max-width-md: 900px;
+
+    --color-brand-black: #090207;
+    --color-brand-blue: #2966ff;
+    --color-brand-dark-blue: #3333cb;
+    --color-brand-light-blue: #c9dfff;
+
+    --color-brand-gray-100: #282829;
+    --color-brand-gray-80: #535354;
+    --color-brand-gray-60: #7e7e7f;
+    --color-brand-gray-40: #bfbfbf;
+    --color-brand-gray-20: #f4f4f4;
+
+    --color-brand-gray-tr-hover: #e4e6ed;
+
+    --color-brand-medicine: #f0237c;
+    --color-brand-dark-medicine: #cb0752;
+    --color-brand-disabled-medicine: #ffbdda;
+    --color-brand-red: #eb5757;
+
+    --color-brand-ai: #2baaff;
+    --color-brand-dark-ai: #048de9;
+    --color-brand-disabled-ai: #bfe5ff;
+
+    --font-suisse-intl: "Suisse Int'l", sans-serif;
+
+    --text-brand-sm: 13px;
+    --text-brand-base: 15px;
+    --text-brand-lg: 17px;
+
+    --radius-brand-2xl: 15px;
+    --radius-brand-xl: 13px;
+    --radius-brand-lg: 11px;
+    --radius-brand-md: 10px;
+    --radius-brand-xs: 5px;
+
+    --background-image-blue-gradient: linear-gradient(
+        90deg,
+        #48a0ff 0.75%,
+        #3333cb 100%
+    );
+}
+
+@layer base {
+    [x-cloak] {
+        display: none !important;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Sticky footer: short pages keep footer at bottom of viewport; long pages unchanged */
+    body {
+        @apply font-suisse-intl text-brand-black min-h-dvh flex flex-col overflow-x-hidden;
+    }
+
+    body > main {
+        @apply flex-1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .animate-not-found-zero-glow,
+        .animate-home-hero-egg-glow {
+            animation: none;
+        }
+    }
+
+    h2 {
+        @apply font-medium text-4xl/9.5 md-plus:text-[42px]/11 lg:text-7xl/[1] tracking-[-3%] md-plus:tracking-[-2%];
+    }
+
+    h3 {
+        @apply font-medium text-4xl/9.5 md-plus:text-[34px]/9.5 lg:text-[54px]/13.75 tracking-[-3%];
+    }
+
+    h5 {
+        @apply text-[26px]/7.5 md-plus:text-[32px]/8.25 tracking-[-2%];
+    }
+
+    a,
+    button {
+        @apply cursor-pointer;
+    }
+
+    a {
+        @apply transition-colors duration-200;
+    }
+
+    button[class*="button-"] {
+        @apply inline-flex items-center justify-center gap-2 text-center;
+    }
+
+    /* Angular ring (same proportions as 22×22 SVG: R=11, hole r=7.7) — no markup */
+    button[class*="button-"]::after {
+        content: "";
+        display: none;
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+        border-radius: 9999px;
+        background: conic-gradient(
+            from 90deg,
+            currentColor 0deg,
+            transparent 360deg
+        );
+        -webkit-mask: radial-gradient(
+            closest-side circle,
+            transparent calc(100% * 7.7 / 11),
+            black calc(100% * 7.7 / 11)
+        );
+        mask: radial-gradient(
+            closest-side circle,
+            transparent calc(100% * 7.7 / 11),
+            black calc(100% * 7.7 / 11)
+        );
+    }
+
+    /* Label span keeps width; visibility:hidden removes it from visibility (loader is ::after) */
+    button[class*="button-"]:not(:disabled).is-active {
+        @apply relative;
+    }
+
+    button[class*="button-"]:not(:disabled).is-active .button__label {
+        visibility: hidden;
+    }
+
+    button[class*="button-"]:not(:disabled).is-active::after {
+        display: block;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        margin-left: -11px;
+        margin-top: -11px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        button[class*="button-"]:not(:disabled).is-active::after {
+            animation: button-active-ring-spin 0.8s linear infinite;
+        }
+    }
+
+    @keyframes button-active-ring-spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+}
+
+@utility container-base {
+    @apply md:max-w-base mx-auto px-4 md:px-12 lg:px-4;
+}
+
+@utility suptitle {
+    @apply text-brand-gray-60 text-brand-sm/4 lg:text-brand-base/4.5 tracking-[4%] uppercase;
+}
+
+@utility flex-base {
+    @apply flex items-center;
+}
+
+@utility flex-center {
+    @apply flex items-center justify-center;
+}
+
+@utility flex-between {
+    @apply flex items-center justify-between;
+}
+
+@utility flex-end {
+    @apply flex items-center justify-end;
+}
+
+@utility smooth {
+    @apply transition-all duration-200;
+}
+
+@utility animate-not-found-zero-glow {
+    animation: not-found-zero-glow-orbit 6s linear infinite;
+}
+
+@keyframes not-found-zero-glow-orbit {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@utility animate-home-hero-egg-glow {
+    animation: home-hero-egg-glow-orbit 12s linear infinite;
+    transform-origin: center center;
+}
+
+@keyframes home-hero-egg-glow-orbit {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@utility text-blue-gradient {
+    background-image: var(--background-image-blue-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+@utility h2 {
+    @apply font-medium text-4xl/9.5 md-plus:text-[42px]/11 lg:text-7xl/[1] tracking-[-3%] md-plus:tracking-[-2%];
+}
+
+@utility p1 {
+    @apply text-sm/4.5 sm:text-brand-base/4.5 lg:text-base/5;
+}
+
+@utility p1-medium {
+    @apply text-sm/4.5 lg:text-base/5 font-medium;
+}
+
+@utility p2 {
+    @apply text-brand-lg/5.5 lg:text-xl/6;
+}
+
+@utility p2-medium {
+    @apply text-brand-lg/5.5 lg:p2 font-medium;
+}
+
+@utility p2-bold {
+    @apply p2 font-bold text-blue-gradient;
+}
+
+@utility p4 {
+    @apply text-[26px]/7.5 sm:text-3xl/8.5 lg:text-[38px]/10.25 tracking-[-1%];
+}
+
+@utility p4-medium {
+    @apply text-[26px]/7.5 sm:text-3xl/8.5 lg:text-[38px]/10.25 font-medium tracking-[-1%];
+}
+
+@utility p3 {
+    @apply text-brand-lg/5.5 lg:text-xl/6.75;
+}
+
+@utility p3-bold {
+    @apply p3 font-bold;
+}
+
+@utility p6 {
+    @apply text-lg/5.75 lg:text-2xl/7.5 tracking-[-1%];
+}
+
+@utility p6-medium {
+    @apply p6 font-medium;
+}
+
+@layer components {
+    .button-main,
+    .button-medicine,
+    .button-ai {
+        @apply text-brand-base/4.5 md:leading-4.25 lg:text-base/5 text-white font-medium rounded-brand-xl lg:rounded-brand-2xl smooth pt-4.75 pb-5 px-6.25 lg:pt-4.5 lg:pb-5 lg:px-7.5;
+    }
+
+    .button-main-sm,
+    .button-medicine-sm,
+    .button-ai-sm,
+    .button-main-outline-sm,
+    .button-medicine-outline-sm,
+    .button-ai-outline-sm {
+        @apply text-brand-base/4.5 lg:text-base/5 text-white font-medium rounded-brand-md lg:rounded-brand-xl smooth px-2.5 pt-2.5 pb-3 lg:pl-3.75 lg:pr-5;
+    }
+
+    .button-main-sm,
+    .button-medicine-sm,
+    .button-ai-sm,
+    .button-main-outline-sm,
+    .button-medicine-outline-sm,
+    .button-ai-outline-sm {
+        @apply px-2.5 pt-2.5 pb-3 lg:pl-3.75 lg:pr-5;
+    }
+
+    .button-main-sm,
+    .button-medicine-sm,
+    .button-ai-sm {
+        @apply text-brand-base/4.5 lg:text-base/5 text-white font-medium rounded-brand-md lg:rounded-brand-xl smooth;
+    }
+
+    .button-main,
+    .button-main-sm {
+        @apply bg-brand-blue disabled:bg-brand-light-blue;
+    }
+
+    .button-main:hover:not(:disabled),
+    .button-main-sm:hover:not(:disabled) {
+        @apply bg-brand-dark-blue;
+    }
+
+    .button-medicine,
+    .button-medicine-sm {
+        @apply bg-brand-medicine disabled:bg-brand-disabled-medicine;
+    }
+
+    .button-medicine:hover:not(:disabled),
+    .button-medicine-sm:hover:not(:disabled) {
+        @apply bg-brand-dark-medicine;
+    }
+
+    .button-ai,
+    .button-ai-sm {
+        @apply bg-brand-ai disabled:bg-brand-disabled-ai;
+    }
+
+    .button-ai:hover:not(:disabled),
+    .button-ai-sm:hover:not(:disabled) {
+        @apply bg-brand-dark-ai;
+    }
+
+    .button-main-outline,
+    .button-medicine-outline,
+    .button-ai-outline {
+        @apply bg-transparent text-brand-base/4.5 lg:text-base/5 ring-2 ring-inset rounded-brand-xl lg:rounded-brand-2xl font-medium disabled:hover:bg-transparent smooth pt-4.75 pb-5 px-6.25 lg:pt-4.5 lg:pb-5 lg:px-7.5;
+    }
+
+    .button-main-outline:hover:not(:disabled),
+    .button-medicine-outline:hover:not(:disabled),
+    .button-ai-outline:hover:not(:disabled) {
+        @apply text-white;
+    }
+
+    .button-main-outline-sm,
+    .button-medicine-outline-sm,
+    .button-ai-outline-sm {
+        @apply bg-transparent text-brand-base/4.5 lg:text-base/5 ring-2 ring-inset rounded-brand-md lg:rounded-brand-xl font-medium disabled:hover:bg-transparent smooth;
+    }
+
+    .button-main-outline-sm:hover:not(:disabled),
+    .button-medicine-outline-sm:hover:not(:disabled),
+    .button-ai-outline-sm:hover:not(:disabled) {
+        @apply text-white;
+    }
+
+    .button-main-outline,
+    .button-main-outline-sm {
+        @apply text-brand-blue ring-brand-blue disabled:ring-brand-light-blue disabled:text-brand-light-blue;
+    }
+
+    .button-main-outline:hover:not(:disabled),
+    .button-main-outline-sm:hover:not(:disabled) {
+        @apply bg-brand-blue ring-brand-blue;
+    }
+
+    .button-medicine-outline,
+    .button-medicine-outline-sm {
+        @apply text-brand-medicine ring-brand-medicine disabled:ring-brand-disabled-medicine disabled:text-brand-disabled-medicine;
+    }
+
+    .button-medicine-outline:hover:not(:disabled),
+    .button-medicine-outline-sm:hover:not(:disabled) {
+        @apply bg-brand-medicine ring-brand-medicine;
+    }
+
+    .button-ai-outline,
+    .button-ai-outline-sm {
+        @apply text-brand-ai ring-brand-ai disabled:ring-brand-disabled-ai disabled:text-brand-disabled-ai;
+    }
+
+    .button-ai-outline:hover:not(:disabled),
+    .button-ai-outline-sm:hover:not(:disabled) {
+        @apply bg-brand-ai ring-brand-ai;
+    }
+}
+
+@utility button-label-translate-y {
+    @apply translate-y-1/8;
+}

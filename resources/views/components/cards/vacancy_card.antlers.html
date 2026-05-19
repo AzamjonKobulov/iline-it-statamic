@@ -1,0 +1,50 @@
+<div
+  class="flex flex-col justify-between space-y-10 bg-brand-gray-20 rounded-brand-2xl px-6 py-7 lg:py-8.75 lg:px-7.5"
+>
+  <div class="space-y-8.75">
+    <div class="space-y-3.75">
+      <div class="p6-medium">
+        <h5>{{ title }}</h5>
+        <p class="font-medium text-brand-blue">{{ salary }}</p>
+      </div>
+      <p class="p1">{{ description }}</p>
+    </div>
+
+    <div class="space-y-2.75">
+      <h6 class="p1-medium">Требования:</h6>
+      <ul class="p1 space-y-1">
+        {{ if requirements }} {{ requirements }} {{
+        partial:components/cards/vacancy_requirement_item :text="text" }} {{
+        /requirements }} {{ else }} {{ if requirement_1 }} {{
+        partial:components/cards/vacancy_requirement_item :text="requirement_1"
+        }} {{ /if }} {{ if requirement_2 }} {{
+        partial:components/cards/vacancy_requirement_item :text="requirement_2"
+        }} {{ /if }} {{ if requirement_3 }} {{
+        partial:components/cards/vacancy_requirement_item :text="requirement_3"
+        }} {{ /if }} {{ /if }}
+      </ul>
+    </div>
+  </div>
+
+  <a
+    href="{{ link_url ?? '#' }}"
+    class="group flex-base gap-0.5 text-brand-base/4.5 font-medium text-brand-blue hover:underline"
+  >
+    <span>{{ link_label ?? 'Смотреть на hh.ru' }}</span>
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 14 14"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      class="group-hover:rotate-45 smooth"
+    >
+      <path
+        fill-rule="evenodd"
+        clip-rule="evenodd"
+        d="M4.47775 2.08523L11.7467 2.25428L11.9158 9.52325L9.91631 9.56975L9.82379 5.59143L3.93783 11.4774L2.52362 10.0632L8.40958 4.17721L4.43126 4.08469L4.47775 2.08523Z"
+        fill="currentColor"
+      />
+    </svg>
+  </a>
+</div>

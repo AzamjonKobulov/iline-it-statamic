@@ -1,0 +1,21 @@
+<div class="space-y-2.5">
+  <div class="group flex-base gap-2.5">
+    <span
+      class="size-2 shrink-0 bg-brand-black rounded-full group-hover:bg-brand-blue smooth"
+    ></span>
+    <h5>
+      <a href="{{ url }}" class="hover:text-brand-blue smooth">{{ title }}</a>
+    </h5>
+  </div>
+  <ul class="p2-medium space-y-1.25 pl-4">
+    {{ if blocks }} {{ blocks }} {{ partial:components/cards/sitemap_block_link
+    }} {{ /blocks }} {{ else }}
+    <li class="group flex-base gap-1.25">
+      <span
+        class="size-1 shrink-0 bg-brand-black rounded-full group-hover:bg-brand-blue smooth"
+      ></span>
+      <a href="#" class="hover:text-brand-blue smooth">Название блока</a>
+    </li>
+    {{ /if }}
+  </ul>
+</div>

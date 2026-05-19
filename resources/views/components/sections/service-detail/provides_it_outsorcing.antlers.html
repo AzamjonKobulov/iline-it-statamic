@@ -1,0 +1,25 @@
+<section
+  id="provides-it-outsorcing"
+  class="overflow-hidden pb-20 md:pb-30 lg:pb-40"
+>
+  <div class="container-base">
+    <!-- Title -->
+    <h3 class="max-w-231.25">
+      Компания «АйЛайн» выполняет
+      <span class="text-blue-gradient"> IT-аутсорсинг в Санкт-Петербурге.</span>
+    </h3>
+
+    <!-- Question & Answer Tabs -->
+    <div class="space-y-7.5 mt-12.5" x-data="outsourcingFaqTabs">
+      {{ partial:components/ui/scrollable_pill_tabs strip_ref="faqTabsStrip" strip_min_h="min-h-11" items_loop="(label, index) in outsourcingTabLabels" item_key="index" label_expr="label" active_expr="activeTab === index" select_expr="selectOutsourcingTab(index)" scroll_expr="scrollFaqTabs()" inactive_classes="button-main bg-transparent text-brand-gray-40 hover:text-brand-blue smooth" }}
+
+      <!-- Tabs Content -->
+      <div class="space-y-7.5">
+        <p
+          class="p2 text-brand-gray-60"
+          x-text="outsourcingTabContents[activeTab]"
+        ></p>
+      </div>
+    </div>
+  </div>
+</section>

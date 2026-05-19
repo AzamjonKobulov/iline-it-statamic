@@ -1,0 +1,36 @@
+<section id="work-steps">
+    <div class="container-base grid xl:grid-cols-2 gap-5">
+        <div class="space-y-6.25">
+            <h6 class="suptitle">Этапы работ</h6>
+            <h2>
+                <span class="text-blue-gradient">4 шага </span>от аудита до
+                настройки IT-инфраструктуры
+            </h2>
+        </div>
+
+        <div
+            class="grid sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-2 gap-7 md:gap-x-5 md:gap-y-20 mt-10 md:mt-15 xl:mt-0"
+        >
+            {{ if steps }} {{ steps }} {{
+            partial:components/cards/numbered_step_card }} {{ /steps }} {{ else
+            }} {{ partial:components/cards/numbered_step_card step_number="1"
+            title="Проводим аудит ИТ-инфраструктуры" description="Для того чтобы
+            понять, чем мы вам будем полезны, нам необходимо провести аудит
+            текущего состояния ИТ-инфраструктуры, отправив к вам нашего
+            специалиста." }} {{ partial:components/cards/numbered_step_card
+            step_number="2" title="Составляем план работ" description="По
+            результатам аудита предлагаем список работ, позволяющих повысить
+            качество ИТ-услуг, устойчивость и безопасность ИТ-инфраструктуры
+            внутри компании." }} {{ partial:components/cards/numbered_step_card
+            step_number="3" title="Устраняем проблемы и наводим порядок"
+            description="Сначала мы сделаем все экстренные работы и то, что
+            необходимо в первую очередь. На каждом этапе мы будем искать
+            возможности для сокращения затрат с использованием современных
+            технологий." }} {{ partial:components/cards/numbered_step_card
+            step_number="4" title="Процесс обслуживания и поддержки"
+            description="Обслуживаем компьютерную технику так, чтобы не было
+            сбоев. Помогаем и консультируем сотрудников компании. Поддерживаем
+            всю информацию по компании в актуальном состоянии." }} {{ /if }}
+        </div>
+    </div>
+</section>

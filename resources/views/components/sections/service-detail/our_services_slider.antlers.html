@@ -1,0 +1,64 @@
+<section id="our-services" class="overflow-hidden pb-20 md:pb-30 lg:pb-40">
+    <div class="container-base">
+        <!-- Title -->
+        <div
+            class="lg:space-y-6.25 flex flex-col sm:flex-row justify-between items-start gap-5 sm:gap-4"
+        >
+            <h6 class="suptitle max-w-47.25 w-full xl:w-auto xl:max-w-none">
+                Наши услуги
+            </h6>
+            <h3 class="max-w-231.25 w-full xl:w-auto">
+                <span class="text-blue-gradient">Всё необходимое</span>
+                для бесперебойной работы вашего бизнеса
+            </h3>
+        </div>
+
+        <!-- Our Services Cards -->
+        <div class="mt-10 md:mt-15 lg:mt-20">
+            <div class="swiper our-services-swiper overflow-visible!">
+                <div class="swiper-wrapper">
+                    {{ if services }} {{ services }} {{
+                    partial:components/cards/service_card layout="slider" }} {{
+                    /services }} {{ else }} {{
+                    partial:components/cards/service_card layout="slider"
+                    url="#" title="Обслуживание компьютеров" description="Подбор
+                    нового оборудования. Настройка, устранение неисправностей и
+                    модернизация рабочих мест."
+                    image="/assets/images/service-1.webp" }} {{
+                    partial:components/cards/service_card layout="slider"
+                    url="#" title="Обслуживание серверов"
+                    description="Поддержка, удалённое администрирование,
+                    мониторинг серверов. Устраняем причины сбоев, снижаем время
+                    простоя." image="/assets/images/service-2.webp" }} {{
+                    partial:components/cards/service_card layout="slider"
+                    url="#" title="Виртуализация" description="Миграция в
+                    облака, установка, настройка, администрирование систем
+                    виртуализации." image="/assets/images/service-3.webp" }} {{
+                    partial:components/cards/service_card layout="slider"
+                    url="#" title="Резервирование данных" description="Защита от
+                    потери информации после аварий, непреднамеренных и
+                    преднамеренных действий пользователей."
+                    image="/assets/images/service-1.webp" }} {{
+                    partial:components/cards/service_card layout="slider"
+                    url="#" title="Удалённый доступ" description="Настройка
+                    удалённого доступа через защищенное VPN соединение к
+                    рабочему месту." image="/assets/images/service-5.webp" }} {{
+                    partial:components/cards/service_card layout="slider"
+                    url="#" title="Администрирование сети"
+                    description="Распределение скорости и приоритетов,
+                    подключение и настройка резервных каналов связи."
+                    image="/assets/images/service-6.webp" }} {{
+                    partial:components/cards/service_card layout="slider"
+                    url="#" title="IP-телефония" description="Сменим провайдера,
+                    подключим номера, настроим переадресацию и голосовое
+                    приветствие." image="/assets/images/service-7.webp" }} {{
+                    partial:components/cards/service_card layout="slider"
+                    url="#" title="Корпоративная почта" description="Подключим,
+                    настроим и сопроводим почтовое решение, подходящие для
+                    любого типа компании." image="/assets/images/service-8.webp"
+                    }} {{ /if }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

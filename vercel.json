@@ -1,0 +1,5 @@
+{
+  "buildCommand": "chmod +x build.sh && ./build.sh",
+  "outputDirectory": "storage/app/static",
+  "installCommand": "echo \"Dependencies installed in build.sh\""
+}

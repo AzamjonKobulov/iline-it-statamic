@@ -1,0 +1,37 @@
+<div
+  class="min-h-75 sm:min-h-110 {{ if stat_1_value }}sm:col-span-2 flex flex-col lg:flex-row lg:justify-between lg:grid grid-cols-2 gap-10 md:gap-16{{ /if }} bg-brand-gray-100 rounded-brand-2xl p-6 sm:py-10 sm:px-8 lg:px-10 lg:pt-10 lg:pb-12.5"
+>
+  <div
+    class="{{ if stat_1_value }}md:max-w-91 lg:max-w-none h-full flex flex-col justify-between gap-6 lg:gap-16{{ else }}h-full flex flex-col justify-between{{ /if }}"
+  >
+    <p class="p1-medium">{{ title }}</p>
+    <p class="p4{{ unless stat_1_value }} max-w-122{{ /unless }}">
+      <span class="hidden lg:block">{{ description_desktop }}</span>
+      <span class="block lg:hidden">{{ description_mobile }}</span>
+    </p>
+  </div>
+
+  {{ if stat_1_value }}
+  <div
+    class="max-w-77.25 lg:max-w-none flex flex-col justify-between gap-6.25 md:gap-16 sm:pt-3 sm:pb-9.5 lg:pb-4 lg:pt-8 xl:pl-50"
+  >
+    <div class="space-h-1 sm:space-y-3">
+      <p
+        class="font-medium text-6xl/[1] md:text-[72px]/[1] lg:text-[86px]/[1] tracking-[-1%] text-blue-gradient whitespace-nowrap"
+      >
+        {{ stat_1_value }}
+      </p>
+      <p class="p1-medium text-brand-gray-60">{{ stat_1_label }}</p>
+    </div>
+
+    <div class="space-h-1 sm:space-y-3">
+      <p
+        class="font-medium text-6xl/[1] md:text-[72px]/[1] lg:text-[86px]/[1] tracking-[-1%] text-blue-gradient whitespace-nowrap"
+      >
+        {{ stat_2_value }}
+      </p>
+      <p class="p1-medium text-brand-gray-60">{{ stat_2_label }}</p>
+    </div>
+  </div>
+  {{ /if }}
+</div>

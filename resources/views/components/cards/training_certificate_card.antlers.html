@@ -1,0 +1,15 @@
+{{ if filter_expression }}
+<div
+  class="{{ if layout == 'slide' }}swiper-slide h-auto! {{ /if }}lg:min-h-85 relative bg-brand-gray-20 rounded-brand-2xl overflow-hidden p-5 sm:p-6 lg:p-7.5"
+  x-show="{{ filter_expression }}"
+  x-cloak
+>
+  {{ partial:components/cards/training_certificate_card_content }}
+</div>
+{{ else }}
+<div
+  class="{{ if layout == 'slide' }}swiper-slide h-auto! {{ /if }}lg:min-h-85 relative bg-brand-gray-20 rounded-brand-2xl overflow-hidden p-5 sm:p-6 lg:p-7.5"
+>
+  {{ partial:components/cards/training_certificate_card_content }}
+</div>
+{{ /if }}

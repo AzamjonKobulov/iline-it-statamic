@@ -1,0 +1,32 @@
+<section id="employee-training" class="overflow-hidden pb-20 md:pb-30 lg:pb-40">
+  <div class="container-base">
+    <h3 class="max-w-231.25">
+      <span class="text-blue-gradient">Сертификаты обучения</span>
+      сотрудников.
+    </h3>
+
+    <div class="mt-10 md:mt-15 lg:mt-20">
+      <div class="swiper employee-training-swiper overflow-visible!">
+        <div class="swiper-wrapper">
+          {{ if certificates }} {{ certificates }} {{ if type == 'view_all' }}
+          {{ partial:components/cards/training_certificate_view_all_slide }} {{
+          else }} {{ partial:components/cards/training_certificate_card
+          layout="slide" }} {{ /if }} {{ /certificates }} {{ else }} {{
+          partial:components/partials/training_certificate_slides_static }} {{
+          partial:components/cards/training_certificate_view_all_slide url="#"
+          title="Изучить все сертификаты команды АйЛайн"
+          gradient="/assets/svgs/sertificate-card-gradient.svg" }} {{ /if }}
+        </div>
+      </div>
+
+      <div
+        class="employee-training-swiper-progress-mobile relative w-full overflow-hidden bg-brand-gray-20 mt-10 py-0.5 md:hidden"
+        aria-hidden="true"
+      >
+        <div
+          class="employee-training-swiper-progress__bar h-1 w-full origin-left bg-brand-blue will-change-transform transition-transform duration-300 ease-out"
+        ></div>
+      </div>
+    </div>
+  </div>
+</section>

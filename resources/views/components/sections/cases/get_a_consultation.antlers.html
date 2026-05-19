@@ -1,0 +1,173 @@
+<section id="get-a-consultation" class="relative z-10 pb-30 md:pb-40 lg:pb-50">
+  <div class="container-base space-y-15 md:space-y-20">
+    <!-- Title -->
+    <div class="space-y-6.25">
+      <h6 class="suptitle">Получить консультацию</h6>
+      <h2>Оставьте заявку на аудит</h2>
+    </div>
+
+    <!-- Form &  Methods Communication -->
+    <div class="flex flex-col md:flex-row lg:gap-25">
+      <!-- Form -->
+      <div class="max-w-209.5 w-full">
+        <form action="#" class="space-y-10">
+          <div class="space-y-6.25">
+            <p class="p2-medium">Введите свои данные</p>
+          </div>
+
+          <div class="space-y-10 p2 text-brand-gray-100">
+            <!-- Name -->
+            <input
+              type="text"
+              placeholder="Имя"
+              class="w-full h-8.5 border-b border-brand-gray-40 outline-none placeholder:text-brand-gray-40 pb-2.5"
+            />
+
+            <!-- Company Name -->
+            <input
+              type="text"
+              placeholder="Название компании*"
+              class="w-full h-8.5 border-b border-brand-gray-40 outline-none placeholder:text-brand-gray-40 pb-2.5"
+            />
+
+            <!-- Email -->
+            <div class="relative">
+              <input
+                type="email"
+                aria-invalid="true"
+                aria-describedby="email-error"
+                placeholder="E-mail*"
+                class="w-full h-8.5 border-b border-brand-red outline-none text-brand-red placeholder:text-brand-red pb-2.5"
+              />
+              <p
+                id="email-error"
+                class="absolute top-[calc(100%+2px)] left-0 mt-0.5 -ml-3 text-xs/3 text-brand-red"
+              >
+                Ошибочка вышла
+              </p>
+            </div>
+
+            <!-- Phone -->
+            <input
+              type="text"
+              placeholder="Номер телефона"
+              class="w-full h-8.5 border-b border-brand-gray-40 outline-none placeholder:text-brand-gray-40 pb-2.5"
+            />
+
+            <!-- Message -->
+            <textarea
+              placeholder="Сообщение"
+              class="w-full h-9 border-b border-brand-gray-40 outline-none placeholder:text-brand-gray-40 pb-2.5"
+            ></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="hidden md:flex-base gap-5">
+            <button type="submit" class="button-main">Отправить</button>
+            <p class="max-w-62.5 text-xs/4 text-brand-gray-60">
+              Отправляя свои данные, вы соглашаетесь
+              <a href="#" class="text-brand-blue"
+                >на обработку персональных данных</a
+              >
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Methods Communication -->
+      <div class="space-y-12">
+        <div class="max-w-65 space-y-7.25">
+          <p class="p2-medium">Выберите удобный способ связи</p>
+
+          <!-- Methods -->
+          <ul class="space-y-3.75 p2 text-brand-gray-60">
+            <!-- Phone Call -->
+            <li>
+              <label for="method-1" class="group flex gap-1.75 cursor-pointer">
+                <input
+                  type="radio"
+                  name="method"
+                  id="method-1"
+                  class="peer hidden"
+                />
+                <div
+                  class="size-4.5 shrink-0 rounded-full ring ring-inset ring-brand-gray-40 peer-checked:ring-[6px] peer-checked:ring-brand-blue group-hover:ring-brand-blue smooth"
+                ></div>
+                <span
+                  class="peer-checked:text-brand-blue hover:text-brand-blue smooth"
+                  >Телефонный звонок</span
+                >
+              </label>
+            </li>
+            <!-- Telegram -->
+            <li>
+              <label for="method-2" class="group flex gap-1.75 cursor-pointer">
+                <input
+                  type="radio"
+                  name="method"
+                  id="method-2"
+                  class="peer hidden"
+                  checked
+                />
+                <div
+                  class="size-4.5 shrink-0 rounded-full ring ring-inset ring-brand-gray-40 peer-checked:ring-[6px] peer-checked:ring-brand-blue group-hover:ring-brand-blue smooth"
+                ></div>
+                <span
+                  class="peer-checked:text-brand-blue hover:text-brand-blue smooth"
+                  >Telegram</span
+                >
+              </label>
+            </li>
+            <!-- WhatsApp -->
+            <li>
+              <label for="method-3" class="group flex gap-1.75 cursor-pointer">
+                <input
+                  type="radio"
+                  name="method"
+                  id="method-3"
+                  class="peer hidden"
+                />
+                <div
+                  class="size-4.5 shrink-0 rounded-full ring ring-inset ring-brand-gray-40 peer-checked:ring-[6px] peer-checked:ring-brand-blue group-hover:ring-brand-blue smooth"
+                ></div>
+                <span
+                  class="peer-checked:text-brand-blue hover:text-brand-blue smooth"
+                  >WhatsApp</span
+                >
+              </label>
+            </li>
+            <!-- Email -->
+            <li>
+              <label for="method-4" class="group flex gap-1.75 cursor-pointer">
+                <input
+                  type="radio"
+                  name="method"
+                  id="method-4"
+                  class="peer hidden"
+                />
+                <div
+                  class="size-4.5 shrink-0 rounded-full ring ring-inset ring-brand-gray-40 peer-checked:ring-[6px] peer-checked:ring-brand-blue group-hover:ring-brand-blue smooth"
+                ></div>
+                <span
+                  class="peer-checked:text-brand-blue hover:text-brand-blue smooth"
+                  >Email</span
+                >
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Submit Button Mobile -->
+        <div class="flex flex-col gap-5 md:hidden">
+          <button type="submit" class="button-main">Отправить</button>
+          <p class="max-w-62.5 text-xs/4 text-brand-gray-60">
+            Отправляя свои данные, вы соглашаетесь
+            <a href="#" class="text-brand-blue"
+              >на обработку персональных данных</a
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+<main
+  x-data="{
+        cookiesAccepted: localStorage.getItem('iline-cookies-accepted') === '1',
+        showBackToTop: false,
+        acceptCookies() {
+          localStorage.setItem('iline-cookies-accepted', '1');
+          this.cookiesAccepted = true;
+        },
+        scrollToHero() {
+          document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth' });
+        },
+        updateBackToTop() {
+          const whyUs = document.getElementById('why-us');
+          if (!whyUs) return;
+          this.showBackToTop =
+            whyUs.getBoundingClientRect().top < window.innerHeight;
+        },
+      }"
+  x-init="updateBackToTop()"
+  @scroll.window.passive="updateBackToTop()"
+  @resize.window="updateBackToTop()"
+>
+  {{ partial:components/sections/home/up_arrow }} {{
+  partial:components/sections/home/cookies }} {{
+  partial:components/sections/home/hero }} {{ partial:components/sections/why_us
+  variant="home" }} {{ partial:components/sections/benefits_dark variant="home"
+  }} {{ partial:components/sections/our_services }} {{
+  partial:components/sections/home/work_principles }} {{
+  partial:components/sections/our_clients }} {{
+  partial:components/sections/choose_a_plan }} {{
+  partial:components/sections/team }} {{
+  partial:components/sections/employee_training }} {{
+  partial:components/sections/home/discuss_project }} {{
+  partial:components/sections/home/articles_of_company }} {{
+  partial:components/sections/faq }}
+</main>

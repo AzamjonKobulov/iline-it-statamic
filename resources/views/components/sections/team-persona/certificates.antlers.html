@@ -1,0 +1,29 @@
+<section id="certificates" class="pb-20 md:pb-30 lg:pb-40">
+  <div class="container-base">
+    <div class="space-y-6.25">
+      <h6 class="suptitle">Сертификаты</h6>
+      <h2>
+        <span class="text-blue-gradient">Сертификаты обучения</span>
+        сотрудника.
+      </h2>
+    </div>
+
+    <div
+      class="space-y-10 mt-20"
+      x-data="certificateFilters"
+      data-certificate-initial="1"
+    >
+      {{ partial:components/ui/scrollable_pill_tabs strip_ref="certificateTabsStrip" items_loop="(label, index) in certificateFilterLabels" item_key="index" label_expr="label" active_expr="activeCertificateFilter === index + 1" select_expr="selectCertificateFilter(index + 1)" scroll_expr="scrollCertificateTabs()" inactive_classes="button-main bg-transparent text-brand-gray-60 hover:text-brand-blue smooth" }}
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-3 md:gap-5">
+        {{ if certificates }}
+          {{ certificates }}
+            {{ partial:components/cards/training_certificate_card }}
+          {{ /certificates }}
+        {{ else }}
+          {{ partial:components/partials/about_certificates_cards_static }}
+        {{ /if }}
+      </div>
+    </div>
+  </div>
+</section>

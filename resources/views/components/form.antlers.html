@@ -1,0 +1,10 @@
+<form
+  action="{{ action ?? '#' }}"
+  method="{{ method ?? 'post' }}"
+  class="{{ form_class }}"
+  {{
+  attributes
+  }}
+>
+  {{ slot }}
+</form>

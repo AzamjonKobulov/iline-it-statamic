@@ -1,0 +1,45 @@
+<div class="h-full flex flex-col justify-between gap-6 sm:gap-6.5">
+  <div class="space-y-2 lg:space-y-5">
+    <img
+      src="{{ logo }}"
+      alt="{{ if logo_alt }}{{ logo_alt }}{{ else }}Employee Training Certificate Brand Logo{{ /if }}"
+      class="w-26 h-12 sm:w-29.25 sm:h-14 lg:size-auto"
+    />
+
+    <p class="p2">
+      {{ description }}
+      <a href="{{ file_url }}" class="text-brand-gray-60"
+        >{{ if file_label }}{{ file_label }}{{ else }}(pdf){{ /if }}</a
+      >
+    </p>
+  </div>
+
+  <button
+    type="button"
+    title="Download Certificate"
+    aria-label="Download Certificate"
+    class="size-10 shrink-0 bottom-7.5 left-7.5 flex-center bg-brand-gray-100 rounded-brand-full rounded-brand-xl hover:bg-brand-blue smooth {{ if layout == 'slide' }}mt-auto{{ else }}mt-6 md:mt-16{{ /if }}"
+  >
+    <svg
+      width="23"
+      height="24"
+      viewBox="0 0 23 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        fill-rule="evenodd"
+        clip-rule="evenodd"
+        d="M18.5356 9.35776L11.4999 16.0737L4.46422 9.35776L6.53564 7.18769L9.99993 10.4945L9.99993 -3.73108e-07L12.9999 -2.41974e-07L12.9999 10.4945L16.4642 7.18769L18.5356 9.35776Z"
+        fill="white"
+      />
+      <path
+        fill-rule="evenodd"
+        clip-rule="evenodd"
+        d="M0 14H3V20.5H20V14H23V23.5H0V14Z"
+        fill="white"
+      />
+    </svg>
+  </button>
+</div>

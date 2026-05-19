@@ -1,0 +1,57 @@
+<section id="vacancies" class="pb-30 md:pb-40 lg:pb-50">
+  <div class="container-base">
+    <!-- Title -->
+    <div class="flex flex-col sm:flex-row justify-between gap-5 sm:gap-4">
+      <h6 class="suptitle max-w-47.25 w-full xl:w-auto xl:max-w-none">
+        Вакансии
+      </h6>
+      <h3 class="max-w-231.25 w-full xl:w-auto">
+        Станьте частью команды
+        <span class="text-blue-gradient">АйЛайн.</span>
+      </h3>
+    </div>
+
+    <!-- Vacancies List -->
+    <div
+      class="grid md:grid-cols-2 gap-2 md:gap-3 lg:gap-5 mt-10 md:mt-15 lg:mt-20"
+    >
+      {{ if vacancies }} {{ vacancies }} {{
+      partial:components/cards/vacancy_card }} {{ /vacancies }} {{ else }} {{
+      partial:components/cards/vacancy_card title="Системный администратор
+      LINUX" salary="от 60 000 ₽ в месяц" description="Ищем системного
+      администратора Linux с профильным образованием и опытом работы от 3-х лет
+      на постоянную работу. Нам нужен настоящий умелец командной строки, чтобы
+      поддерживать и совершенствовать ИТ-инфраструктуру наших клиентов."
+      requirement_1="Высшее техническое образование;" requirement_2="Опыт
+      администрирования Windows серверов." }} {{
+      partial:components/cards/vacancy_card title="Системный администратор
+      LINUX" salary="от 60 000 ₽ в месяц" description="Ищем системного
+      администратора Linux с профильным образованием и опытом работы от 3-х лет
+      на постоянную работу. Нам нужен настоящий умелец командной строки, чтобы
+      поддерживать и совершенствовать ИТ-инфраструктуру наших клиентов."
+      requirement_1="Высшее техническое образование;" requirement_2="Опыт
+      администрирования Windows серверов." }} {{
+      partial:components/cards/vacancy_card title="Системный администратор
+      LINUX" salary="от 60 000 ₽ в месяц" description="Ищем системного
+      администратора Linux с профильным образованием и опытом работы от 3-х лет
+      на постоянную работу. Нам нужен настоящий умелец командной строки, чтобы
+      поддерживать и совершенствовать ИТ-инфраструктуру наших клиентов."
+      requirement_1="Высшее техническое образование;" requirement_2="Опыт
+      администрирования Windows серверов." }} {{
+      partial:components/cards/vacancy_card title="Системный администратор
+      LINUX" salary="от 60 000 ₽ в месяц" description="Ищем системного
+      администратора Linux с профильным образованием и опытом работы от 3-х лет
+      на постоянную работу. Нам нужен настоящий умелец командной строки, чтобы
+      поддерживать и совершенствовать ИТ-инфраструктуру наших клиентов."
+      requirement_1="Высшее техническое образование;" requirement_2="Опыт
+      администрирования Windows серверов." requirement_3="Хорошие навыки
+      коммуникации." }} {{ /if }}
+    </div>
+
+    <div class="flex-center mt-10">
+      <button type="button" class="button-main-outline">
+        <span class="button__label">Показать еще 12 из 25</span>
+      </button>
+    </div>
+  </div>
+</section>

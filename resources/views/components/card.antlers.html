@@ -1,0 +1,14 @@
+<article class="{{ card_class }}">
+  {{ if image }}<img
+    src="{{ image }}"
+    alt="{{ image_alt ?? '' }}"
+    class="{{ image_class }}"
+  />{{ /if }}
+  <div class="{{ body_class }}">
+    {{ if title }}
+    <h4 class="{{ title_class }}">{{ title }}</h4>
+    {{ /if }} {{ if description }}
+    <p class="{{ description_class }}">{{ description }}</p>
+    {{ /if }} {{ slot }}
+  </div>
+</article>

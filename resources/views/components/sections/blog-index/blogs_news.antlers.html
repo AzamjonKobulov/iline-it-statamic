@@ -1,0 +1,324 @@
+<section
+    id="blogs-news"
+    class="relative overflow-hidden pt-24 lg:pt-58 pb-30 md:pb-40 lg:pb-50"
+    x-data="blogFilterTabsPaginated"
+    data-pagination-per-page="8"
+    data-pagination-sibling-count="1"
+    data-pagination-sibling-count-md="1"
+    data-pagination-sibling-count-sm="0"
+    data-pagination-boundary-count="1"
+    @resize.window="updatePaginationViewport()"
+>
+    <div class="container-base relative z-10">
+        <!-- Title & description & breadcrumbs & Tabs -->
+        <div class="space-y-8 md:space-y-10">
+            <!-- Title & description -->
+            <div class="space-y-9 md:space-y-12.5">
+                <div class="space-y-4 md:space-y-7.5">
+                    <div class="space-y-3 md:space-y-5">
+                        <!-- Breadcrumbs -->
+                        <ul class="flex-base gap-1.25">
+                            <li>
+                                <a href="/" class="text-brand-gray-40"
+                                    >Главная</a
+                                >
+                            </li>
+                            <li>
+                                <svg
+                                    width="6"
+                                    height="10"
+                                    viewBox="0 0 6 10"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    class="fill-brand-gray-40"
+                                >
+                                    <path
+                                        d="M2.7763 4.12454L0 1.23808L1.19083 0L6 5L1.19083 10L4.01517e-07 8.76192L2.77631 5.87545L3.53921 4.99966L2.7763 4.12454Z"
+                                    />
+                                </svg>
+                            </li>
+                            <li>
+                                <span>Блог</span>
+                            </li>
+                        </ul>
+                        <!-- Title -->
+                        <h1 class="max-w-231.25 h2">
+                            Блог нашей <br class="lg:hidden" />
+                            компании
+                        </h1>
+                    </div>
+
+                    <!-- Description -->
+                    <p class="p2 max-w-175 text-brand-gray-60">
+                        У нас обширный список клиентов из разных сфер
+                        деятельности. У нас обширный список клиентов из разных
+                        сфер деятельности.
+                    </p>
+                </div>
+
+                {{ partial:components/ui/scrollable_pill_tabs strip_ref="filterTabsStrip" aria_label="Фильтр статей блога" tab_role="true" items_loop="item in filterTabItems" item_key="item.id" label_expr="item.label" active_expr="tab === item.id" select_expr="selectFilterTab(item.id)" scroll_expr="scrollFilterTabs()" inactive_classes="button-main bg-transparent! text-brand-gray-40! hover:text-brand-blue!" }}
+            </div>
+        </div>
+
+        <!-- Articles List -->
+        <div class="space-y-10 mt-10 md:mt-15 lg:mt-20">
+            <div class="space-y-2.5">
+                <p class="text-brand-base/4.5"></p>
+            </div>
+
+            <!-- All Articles -->
+            <div class="space-y-10">
+                <div class="space-y-2.5">
+                    <p
+                        class="text-brand-base/4.5 text-brand-gray-60 uppercase"
+                        x-text="filteredCount() + ' статей'"
+                    ></p>
+                    <h5>Все новости</h5>
+                </div>
+
+                <div
+                    class="grid sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-5 gap-y-10"
+                    x-ref="itemGrid"
+                    data-paginate-item-grid
+                >
+                    {{ if articles }} {{ articles }} {{
+                    partial:components/cards/article_card :row_index="index" }}
+                    {{ /articles }} {{ else }} {{
+                    partial:components/cards/article_card url="#" row_index="0"
+                    image="/assets/images/article-1.webp" list_tags="outsource
+                    external" category_primary="ИТ-аутсорсинг"
+                    category_secondary="Статья на vc" title="9 признаков того,
+                    что вы не получаете необходимую ИТ-поддержку максимум текста
+                    в" excerpt="Полноценная ИТ-поддержка необходима крупным
+                    компаниям и небольшим организациям, скромным
+                    интернет-магазинам, популярным отелям и пр. Сегодня
+                    практически не" date="15 октября 2021" read_time="7 минут
+                    чтения" }} {{ partial:components/cards/article_card url="#"
+                    row_index="1" image="/assets/images/article-2.webp"
+                    list_tags="outsource external"
+                    category_primary="ИТ-аутсорсинг" category_secondary="Статья
+                    на vc" title="Как мы боролись с «золотым» Интернетом в
+                    бизнес-центре в Санкт-Петербурге" excerpt="Полноценная
+                    ИТ-поддержка необходима крупным компаниям и небольшим
+                    организациям, скромным интернет-магазинам, популярным отелям
+                    и пр. Сегодня практически не" date="15 октября 2021"
+                    read_time="7 минут чтения" }} {{
+                    partial:components/cards/article_card url="#" row_index="2"
+                    image="/assets/images/article-3.webp" list_tags="outsource
+                    external" category_primary="ИТ-аутсорсинг"
+                    category_secondary="Статья на vc" title="Системный
+                    интегратор" excerpt="Полноценная ИТ-поддержка необходима
+                    крупным компаниям и небольшим организациям, скромным
+                    интернет-магазинам, популярным отелям и пр. Сегодня
+                    практически не" date="15 октября 2021" read_time="7 минут
+                    чтения" }} {{ partial:components/cards/article_card url="#"
+                    row_index="3" image="/assets/images/article-4.webp"
+                    list_tags="outsource external"
+                    category_primary="ИТ-аутсорсинг" category_secondary="Статья
+                    на vc" title="Что такое удаленный сервер для бизнеса"
+                    excerpt="Полноценная ИТ-поддержка необходима крупным
+                    компаниям и небольшим организациям, скромным
+                    интернет-магазинам, популярным отелям и пр. Сегодня
+                    практически не" date="15 октября 2021" read_time="7 минут
+                    чтения" }} {{ partial:components/cards/article_card url="#"
+                    row_index="4" image="/assets/images/article-5.webp"
+                    list_tags="outsource" category_primary="ИТ-аутсорсинг"
+                    category_secondary="Статья на vc" title="5 шагов по плану
+                    аварийного восстановления для защиты вашего бизнеса"
+                    excerpt="Полноценная ИТ-поддержка необходима крупным
+                    компаниям и небольшим организациям, скромным
+                    интернет-магазинам, популярным отелям и пр. Сегодня
+                    практически не" date="15 октября 2021" read_time="7 минут
+                    чтения" }} {{ partial:components/cards/article_card url="#"
+                    row_index="5" image="/assets/images/article-6.webp"
+                    list_tags="outsource" category_primary="ИТ-аутсорсинг"
+                    category_secondary="Статья на vc" title="9 признаков того,
+                    что вы не получаете необходимую ИТ-поддержку максимум текста
+                    в" excerpt="Полноценная ИТ-поддержка необходима крупным
+                    компаниям и небольшим организациям, скромным
+                    интернет-магазинам, популярным отелям и пр. Сегодня
+                    практически не" date="15 октября 2021" read_time="7 минут
+                    чтения" }} {{ partial:components/cards/article_card url="#"
+                    row_index="6" image="/assets/images/article-7.webp"
+                    list_tags="outsource" category_primary="ИТ-аутсорсинг"
+                    category_secondary="Статья на vc" title="9 признаков того,
+                    что вы не получаете необходимую ИТ-поддержку максимум текста
+                    в" excerpt="Полноценная ИТ-поддержка необходима крупным
+                    компаниям и небольшим организациям, скромным
+                    интернет-магазинам, популярным отелям и пр. Сегодня
+                    практически не" date="15 октября 2021" read_time="7 минут
+                    чтения" }} {{ partial:components/cards/article_card url="#"
+                    row_index="7" image="/assets/images/article-8.webp"
+                    list_tags="outsource" category_primary="ИТ-аутсорсинг"
+                    category_secondary="Статья на vc" title="9 признаков того,
+                    что вы не получаете необходимую ИТ-поддержку максимум текста
+                    в" excerpt="Полноценная ИТ-поддержка необходима крупным
+                    компаниям и небольшим организациям, скромным
+                    интернет-магазинам, популярным отелям и пр. Сегодня
+                    практически не" date="15 октября 2021" read_time="7 минут
+                    чтения" }} {{ partial:components/cards/article_card url="#"
+                    row_index="8" image="/assets/images/article-9.webp"
+                    list_tags="before-after outsource"
+                    category_primary="ИТ-аутсорсинг" category_secondary="Статья
+                    на vc" title="9 признаков того, что вы не получаете
+                    необходимую ИТ-поддержку максимум текста в"
+                    excerpt="Полноценная ИТ-поддержка необходима крупным
+                    компаниям и небольшим организациям, скромным
+                    интернет-магазинам, популярным отелям и пр. Сегодня
+                    практически не" date="15 октября 2021" read_time="7 минут
+                    чтения" }} {{ partial:components/cards/article_card url="#"
+                    row_index="9" image="/assets/images/article-10.webp"
+                    list_tags="before-after outsource"
+                    category_primary="ИТ-аутсорсинг" category_secondary="Статья
+                    на vc" title="9 признаков того, что вы не получаете
+                    необходимую ИТ-поддержку максимум текста в"
+                    excerpt="Полноценная ИТ-поддержка необходима крупным
+                    компаниям и небольшим организациям, скромным
+                    интернет-магазинам, популярным отелям и пр. Сегодня
+                    практически не" date="15 октября 2021" read_time="7 минут
+                    чтения" }} {{ partial:components/cards/article_card url="#"
+                    row_index="10" image="/assets/images/article-11.webp"
+                    list_tags="before-after outsource"
+                    category_primary="ИТ-аутсорсинг" category_secondary="Статья
+                    на vc" title="9 признаков того, что вы не получаете
+                    необходимую ИТ-поддержку максимум текста в"
+                    excerpt="Полноценная ИТ-поддержка необходима крупным
+                    компаниям и небольшим организациям, скромным
+                    интернет-магазинам, популярным отелям и пр. Сегодня
+                    практически не" date="15 октября 2021" read_time="7 минут
+                    чтения" }} {{ partial:components/cards/article_card url="#"
+                    row_index="11" image="/assets/images/article-12.webp"
+                    list_tags="before-after outsource"
+                    category_primary="ИТ-аутсорсинг" category_secondary="Статья
+                    на vc" title="9 признаков того, что вы не получаете
+                    необходимую ИТ-поддержку максимум текста в"
+                    excerpt="Полноценная ИТ-поддержка необходима крупным
+                    компаниям и небольшим организациям, скромным
+                    интернет-магазинам, популярным отелям и пр. Сегодня
+                    практически не" date="15 октября 2021" read_time="7 минут
+                    чтения" }} {{ partial:components/cards/article_card url="#"
+                    row_index="12" image="/assets/images/article-1.webp"
+                    list_tags="outsource external"
+                    category_primary="ИТ-аутсорсинг" category_secondary="Статья
+                    на vc" title="9 признаков того, что вы не получаете
+                    необходимую ИТ-поддержку максимум текста в"
+                    excerpt="Полноценная ИТ-поддержка необходима крупным
+                    компаниям и небольшим организациям, скромным
+                    интернет-магазинам, популярным отелям и пр. Сегодня
+                    практически не" date="15 октября 2021" read_time="7 минут
+                    чтения" }} {{ partial:components/cards/article_card url="#"
+                    row_index="13" image="/assets/images/article-2.webp"
+                    list_tags="outsource external"
+                    category_primary="ИТ-аутсорсинг" category_secondary="Статья
+                    на vc" title="Как мы боролись с «золотым» Интернетом в
+                    бизнес-центре в Санкт-Петербурге" excerpt="Полноценная
+                    ИТ-поддержка необходима крупным компаниям и небольшим
+                    организациям, скромным интернет-магазинам, популярным отелям
+                    и пр. Сегодня практически не" date="15 октября 2021"
+                    read_time="7 минут чтения" }} {{
+                    partial:components/cards/article_card url="#" row_index="14"
+                    image="/assets/images/article-3.webp" list_tags="outsource
+                    external" category_primary="ИТ-аутсорсинг"
+                    category_secondary="Статья на vc" title="Системный
+                    интегратор" excerpt="Полноценная ИТ-поддержка необходима
+                    крупным компаниям и небольшим организациям, скромным
+                    интернет-магазинам, популярным отелям и пр. Сегодня
+                    практически не" date="15 октября 2021" read_time="7 минут
+                    чтения" }} {{ partial:components/cards/article_card url="#"
+                    row_index="15" image="/assets/images/article-4.webp"
+                    list_tags="outsource external"
+                    category_primary="ИТ-аутсорсинг" category_secondary="Статья
+                    на vc" title="Что такое удаленный сервер для бизнеса"
+                    excerpt="Полноценная ИТ-поддержка необходима крупным
+                    компаниям и небольшим организациям, скромным
+                    интернет-магазинам, популярным отелям и пр. Сегодня
+                    практически не" date="15 октября 2021" read_time="7 минут
+                    чтения" }} {{ /if }}
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <nav
+                class="w-fit max-w-full"
+                x-show="filteredCount() > 0 && pageCount() > 1"
+                role="navigation"
+                data-pagination-nav
+                :aria-label="'Навигация по страницам, ' + page + ' из ' + pageCount()"
+            >
+                <div
+                    class="inline-flex items-center gap-1.25 overflow-x-auto scroll-smooth touch-pan-x [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden leading-4.5 text-brand-black text-brand-base/4.25 md:text-base/4.5"
+                >
+                    <template
+                        x-for="(item, idx) in paginationItems()"
+                        :key="
+              item.type === 'ellipsis'
+                ? 'e-' + item.id + '-' + _paginationViewport
+                : 'p-' + item.page
+            "
+                    >
+                        <span class="contents">
+                            <span
+                                x-show="item.type === 'ellipsis'"
+                                class="size-12.5 shrink-0 flex-center rounded-brand-xl text-brand-gray-40 select-none"
+                                aria-hidden="true"
+                                >…</span
+                            >
+                            <button
+                                type="button"
+                                data-no-busy
+                                x-show="item.type === 'page'"
+                                class="size-12.5 shrink-0 flex-center rounded-brand-xl smooth tabular-nums"
+                                :class="
+                  item.page === page
+                    ? 'text-brand-blue bg-brand-gray-20 hover:bg-brand-gray-20'
+                    : 'hover:bg-brand-gray-20'
+                "
+                                :aria-current="item.page === page ? 'page' : false"
+                                :aria-label="'Страница ' + item.page"
+                                @click="goToPage(item.page)"
+                                x-text="item.page"
+                            ></button>
+                        </span>
+                    </template>
+
+                    <button
+                        type="button"
+                        data-no-busy
+                        class="group shrink-0 flex-base gap-1.25 text-brand-blue leading-5 font-medium px-2.5 py-3.75"
+                        @click="page >= pageCount() ? prevPage() : nextPage()"
+                        :aria-label="
+              page >= pageCount()
+                ? 'Предыдущая страница'
+                : 'Следующая страница'
+            "
+                    >
+                        <span
+                            x-text="page >= pageCount() ? 'Назад' : 'Вперёд'"
+                        ></span>
+                        <svg
+                            width="14"
+                            height="15"
+                            viewBox="0 0 14 15"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            class="smooth"
+                            :class="
+                page >= pageCount()
+                  ? 'rotate-180 group-hover:-translate-x-1'
+                  : 'group-hover:translate-x-1'
+              "
+                            aria-hidden="true"
+                        >
+                            <path
+                                fill-rule="evenodd"
+                                clip-rule="evenodd"
+                                d="M8.691 2.73926L13.7114 7.99873L8.691 13.2582L7.24429 11.8773L9.99197 8.99873H1.66797L1.66797 6.99873L9.99197 6.99873L7.24429 4.12021L8.691 2.73926Z"
+                                fill="#2966FF"
+                            />
+                        </svg>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </div>
+</section>

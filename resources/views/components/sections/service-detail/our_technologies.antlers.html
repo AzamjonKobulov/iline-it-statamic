@@ -1,0 +1,53 @@
+<section
+    id="our-technologies"
+    class="overflow-x-hidden pb-20 md:pb-30 lg:pb-40"
+>
+    <div class="container-base">
+        <!-- Title -->
+        <div class="flex flex-col sm:flex-row justify-between gap-5 sm:gap-4">
+            <h6 class="suptitle max-w-47.25 w-full xl:w-auto xl:max-w-none">
+                Наши услуги
+            </h6>
+            <h3 class="max-w-231.25 w-full xl:w-auto">
+                Мы работаем
+                <span class="text-blue-gradient"
+                    >с передовыми технологиями</span
+                >
+            </h3>
+        </div>
+
+        <!-- Technologies slider (mobile) -->
+        <div class="mt-10 sm:hidden">
+            <div class="swiper our-technologies-swiper overflow-visible!">
+                <div class="swiper-wrapper">
+                    {{ if mobile_slides }} {{ mobile_slides }} {{
+                    partial:components/cards/technology_slide }} {{
+                    /mobile_slides }} {{ else }} {{
+                    partial:components/cards/stubs/service-detail_our_technologies_mobile
+                    }} {{ /if }}
+                </div>
+            </div>
+
+            <!-- Custom Progress Pagination — synced in script.js -->
+            <div
+                class="our-technologies-swiper-progress-mobile relative w-full overflow-hidden bg-brand-gray-20 mt-10 py-0.5"
+                aria-hidden="true"
+            >
+                <div
+                    class="our-technologies-swiper-progress__bar h-1 w-full origin-left bg-brand-blue will-change-transform transition-transform duration-300 ease-out"
+                ></div>
+            </div>
+        </div>
+
+        <!-- Technologies Grid (sm+) -->
+        <div
+            class="hidden sm:grid sm:grid-cols-4 gap-2 sm:gap-3 xl:gap-5 mt-10 sm:mt-15 lg:mt-20"
+        >
+            {{ if categories }} {{ categories }} {{
+            partial:components/cards/technology_category_card }} {{ /categories
+            }} {{ else }} {{
+            partial:components/cards/stubs/service-detail_our_technologies_desktop
+            }} {{ /if }}
+        </div>
+    </div>
+</section>

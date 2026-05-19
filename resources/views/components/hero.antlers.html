@@ -1,0 +1,18 @@
+<section id="{{ id ?? 'hero' }}" class="{{ section_class }}">
+  <div class="container-base {{ container_class ?? 'relative' }}">
+    {{ if suptitle || title || subtitle }}
+    <div class="space-y-6.25 {{ title_wrapper_class }}">
+      {{ if suptitle }}
+      <h6 class="suptitle">{{ suptitle }}</h6>
+      {{ /if }} {{ if title }}
+      <h1 class="{{ title_class }}">{{ title }}</h1>
+      {{ /if }} {{ if subtitle }}
+      <p class="{{ subtitle_class }}">{{ subtitle }}</p>
+      {{ /if }}
+    </div>
+    {{ /if }} {{ slot }}
+  </div>
+  {{ if background_image }}
+  <img src="{{ background_image }}" alt="" class="{{ background_class }}" />
+  {{ /if }}
+</section>

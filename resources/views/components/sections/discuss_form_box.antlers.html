@@ -1,0 +1,35 @@
+<section id="{{ section_id }}" class="{{ section_class }}">
+  <div class="{{ container_class }}">
+    <div
+      class="relative bg-brand-gray-20 rounded-brand-2xl overflow-hidden py-8.5 px-6 md:pl-12.5 md:py-12.5 md:pr-22.5 lg:p-17.5"
+    >
+      <div class="{{ content_class }}">
+        <div class="space-y-2.5 lg:space-y-5">
+          <h3>{{ title }}</h3>
+          <p class="p1">
+            А еще мы можем проконсультировать вас по телефону <br />
+            <a href="tel:+78123857484" class="text-brand-blue underline"
+              >+7 (812) 385-74-84</a
+            >, электронной почте
+            <a href="mailto:sales@iline.pro" class="text-brand-blue underline"
+              >sales@iline.pro</a
+            >
+            или в
+            <a href="/" class="text-brand-blue underline"
+              >Telegram-чате</a
+            >.
+          </p>
+        </div>
+
+        {{ partial:components/partials/discuss_form }}
+      </div>
+
+      <img
+        src="/assets/svgs/discuss-form-gradient-logo.svg"
+        alt=""
+        class="{{ image_class }}"
+        aria-hidden="true"
+      />
+    </div>
+  </div>
+</section>

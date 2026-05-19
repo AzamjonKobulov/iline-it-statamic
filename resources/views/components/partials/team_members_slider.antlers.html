@@ -1,0 +1,26 @@
+<div class="swiper team-members-swiper overflow-visible!">
+  <div class="swiper-wrapper">
+    {{ if members }} {{ members }} {{ partial:components/cards/team_slide }} {{
+    /members }} {{ else }} {{ partial:components/cards/team_slide url="#"
+    image="/assets/images/team-member-1.webp" name="Николай Крекнин"
+    experience="Опыт 8 лет" description="Администратор Windows.
+    Сертифицированный специалист по MikroTik" }} {{
+    partial:components/cards/team_slide url="#"
+    image="/assets/images/team-member-2.webp" name="Надежда Матросова"
+    experience="Опыт 5 лет" description="Сетевой инженер. Проектирование и
+    сопровождение корпоративной инфраструктуры" }} {{
+    partial:components/cards/team_slide url="#"
+    image="/assets/images/team-member-1.webp" name="Мария Орлова"
+    experience="Опыт 10 лет" description="Сертифицированный специалист по Cisco"
+    }} {{ /if }}
+  </div>
+</div>
+
+<div
+  class="team-members-swiper-progress relative w-full overflow-hidden bg-brand-gray-20 mt-10 py-0.5 md:hidden"
+  aria-hidden="true"
+>
+  <div
+    class="team-members-swiper-progress__bar h-1 w-full origin-left bg-brand-blue will-change-transform transition-transform duration-300 ease-out"
+  ></div>
+</div>

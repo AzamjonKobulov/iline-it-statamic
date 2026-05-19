@@ -1,0 +1,38 @@
+<a
+  href="{{ url }}"
+  class="block h-full group space-y-3.75{{ if layout == 'slide' }} swiper-slide h-auto!{{ /if }}"
+  data-list-tags="{{ list_tags }}"
+  x-show="{{ if row_index }}rowVisibleAt({{ row_index }}){{ else }}true{{ /if }}"
+>
+  <div
+    class="{{ if image_wrapper_class }}{{ image_wrapper_class }}{{ elseif layout == 'slide' }}h-42.5{{ else }}md:h-42.5{{ /if }} rounded-brand-2xl overflow-hidden"
+  >
+    <img
+      src="{{ image }}"
+      alt="{{ title }}"
+      class="size-full object-cover group-hover:scale-105 smooth"
+    />
+  </div>
+
+  <div class="space-y-1">
+    <div class="space-y-2.5">
+      <div class="p1-medium flex-base gap-1.25 text-brand-blue">
+        <span>{{ category_primary }}</span>
+        <span class="size-1 shrink-0 bg-brand-blue rounded-full"></span>
+        <span>{{ category_secondary }}</span>
+      </div>
+      <p class="h-12 p2-medium line-clamp-2 group-hover:text-brand-blue smooth">
+        {{ title }}
+      </p>
+    </div>
+
+    <div class="space-y-3.25">
+      <p class="p1 line-clamp-5">{{ excerpt }}</p>
+      <div class="p1 flex-base gap-1.25 text-brand-gray-40">
+        <span>{{ date }}</span>
+        <span class="size-1 shrink-0 bg-brand-gray-40 rounded-full"></span>
+        <span>{{ read_time }}</span>
+      </div>
+    </div>
+  </div>
+</a>

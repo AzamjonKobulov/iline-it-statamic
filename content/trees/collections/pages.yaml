@@ -1,0 +1,19 @@
+tree:
+  -
+    entry: home
+  -
+    entry: about
+  -
+    entry: pricing
+  -
+    entry: service
+  -
+    entry: clients
+  -
+    entry: blogs
+  -
+    entry: contacts
+  -
+    entry: privacy
+  -
+    entry: sitemap
