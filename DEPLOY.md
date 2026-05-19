@@ -11,9 +11,12 @@ Push this project to GitHub (`main` branch).
 ### 2. Vercel project
 
 1. Sign in at [vercel.com](https://vercel.com) → **Add New Project** → import your GitHub repo.
-2. **Disable Vercel’s own Git builds** (important — otherwise you get errors like “No Output Directory named static”):
-   - Either: after pushing `vercel.json` with `"deploymentEnabled": false`, redeploy settings sync from the repo
-   - Or manually: Project → **Settings** → **Git** → turn off automatic deployments for `main`
+2. **Stop Vercel from building on every push** (do this in the Vercel website — `vercel.json` alone is not always enough):
+   - Project → **Settings** → **Git** → **Disconnect** the Git repository  
+     *(Your site will still deploy via GitHub Actions + `VERCEL_TOKEN` — you do not lose the Vercel URL.)*
+   - **Or** Project → **Settings** → **Git** → **Ignored Build Step** → set command to:  
+     `echo skip && exit 1`
+   - **Or** Project → **Settings** → **Build and Deployment** → **Build Command** → leave **empty** → save
 3. After the first **GitHub Actions** deploy succeeds, copy your production URL (e.g. `https://iline-it-statamic.vercel.app`).
 
 ### 3. Vercel tokens (for GitHub Actions)
@@ -34,15 +37,25 @@ Repo → **Settings** → **Secrets and variables** → **Actions** → **New re
 | `VERCEL_ORG_ID` | Team / account ID |
 | `VERCEL_PROJECT_ID` | Project ID |
 
-### 5. Push to deploy
+### 5. Deploy (use GitHub — not Vercel “Redeploy”)
 
+**Do not click Redeploy in the Vercel dashboard.** That still runs Vercel’s own `npm run build` and will fail or show an incomplete site.
+
+**Deploy like this instead:**
+
+**Option 1 — Push to GitHub**
 ```bash
 git push origin main
 ```
 
-Open **GitHub** → **Actions** → watch **Build and deploy to Vercel**. When it finishes, your Vercel URL shows the latest site.
+**Option 2 — Run the workflow by hand**  
+GitHub → **Actions** → **Build and deploy to Vercel** → **Run workflow** → **Run workflow**
 
-> **Ignore failed “Building” on Vercel’s Deployments tab** if Git is still triggering `npm run build` there. That build only compiles CSS/JS — it does **not** run Statamic’s static export. The real deploy is the green GitHub Action.
+Wait until the job is **green**. Then open your Vercel URL.
+
+> **The log you see on Vercel (`npm run build` / Vite) is NOT your deploy.**  
+> That is Vercel’s automatic Git build. It only compiles CSS/JS — not the full Statamic site.  
+> **Your live site comes from GitHub Actions** → open the **Actions** tab on GitHub, not Vercel’s build log.
 
 ### Troubleshooting: “No Output Directory named static”
 
