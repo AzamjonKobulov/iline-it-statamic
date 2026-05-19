@@ -36,7 +36,7 @@ In order to ensure that the Statamic community is welcoming to all and generally
 
 ## Vercel preview (client layout)
 
-To share the frontend with a client and auto-update on each fix, see **[DEPLOY.md](DEPLOY.md)**. Push to GitHub → Vercel rebuilds the static site.
+To share the frontend with a client and auto-update on each fix, see **[DEPLOY.md](DEPLOY.md)**. Push to `main` → GitHub Actions builds and deploys to Vercel.
 
 ## Important Links
 

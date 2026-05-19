@@ -1,31 +1,53 @@
 # Deploy frontend preview to Vercel
 
-This project exports a **static HTML site** for client previews. Each git push to your connected branch triggers a new Vercel deployment.
+This project builds a **static HTML site** on GitHub Actions (PHP 8.3 + Node 20) and deploys it to Vercel. Vercel’s own build image cannot run this stack reliably.
 
 ## One-time setup
 
-1. Push this repo to **GitHub** (not from OneDrive sync alone — use a real git remote).
+### 1. GitHub repository
 
-2. Sign in at [vercel.com](https://vercel.com) → **Add New Project** → import your GitHub repo.
+Push this project to GitHub (`main` branch).
 
-3. Vercel should detect `vercel.json` automatically:
-   - **Build command:** `./build.sh`
-   - **Output directory:** `storage/app/static`
+### 2. Vercel project
 
-4. Add an environment variable in Vercel → **Settings → Environment Variables**:
-   - **Key:** `APP_KEY` (not `API_KEY`)
-   - **Value:** copy only the part after `=` from your local `.env` (e.g. `base64:…=` including the trailing `=`)
+1. Sign in at [vercel.com](https://vercel.com) → **Add New Project** → import your GitHub repo.
+2. You can leave build settings as-is; GitHub Actions will deploy instead of Vercel’s builder.
+3. After the first successful deploy, copy your production URL (e.g. `https://iline-it-statamic.vercel.app`).
 
-5. Deploy. After the first deploy, optionally set `APP_URL` to your Vercel URL (e.g. `https://your-project.vercel.app`). The build script also sets this from `VERCEL_URL` automatically.
+### 3. Vercel tokens (for GitHub Actions)
+
+1. Vercel → **Account Settings** → **Tokens** → create a token.
+2. Vercel project → **Settings** → **General** → copy **Project ID**.
+3. Vercel team/account → **Settings** → copy **Team ID** (this is `VERCEL_ORG_ID`).
+
+### 4. GitHub secrets
+
+Repo → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**:
+
+| Secret | Value |
+|--------|--------|
+| `APP_KEY` | From local `.env` — only the value after `APP_KEY=` (e.g. `base64:…=`) |
+| `APP_URL` | Your Vercel URL, e.g. `https://your-project.vercel.app` |
+| `VERCEL_TOKEN` | Token from step 3 |
+| `VERCEL_ORG_ID` | Team / account ID |
+| `VERCEL_PROJECT_ID` | Project ID |
+
+### 5. Push to deploy
+
+```bash
+git push origin main
+```
+
+Open **GitHub** → **Actions** → watch **Build and deploy to Vercel**. When it finishes, your Vercel URL shows the latest site.
 
 ## Client review workflow
 
-1. Edit templates/CSS/JS locally.
-2. Commit and push to GitHub (`main` or your preview branch).
-3. Vercel rebuilds in ~2–5 minutes and updates the live URL.
-4. Send the client the same Vercel link each time — they always see the latest deploy.
+1. Edit templates / CSS / JS locally.
+2. Commit and push to `main`.
+3. GitHub Actions builds and deploys (~3–5 min).
+4. Client refreshes the same Vercel link.
 
-## Preview locally before pushing
+## Preview locally
 
 ```bash
 npm run build
@@ -34,16 +56,14 @@ php please ssg:generate
 php please ssg:serve
 ```
 
-Open the URL shown in the terminal (usually `http://127.0.0.1:8000`).
+## Adding a new page
+
+1. Create `content/collections/pages/your-slug.md` with the correct `template:`.
+2. Add `entry: your-slug` to `content/trees/collections/pages.yaml`.
+3. Push to `main`.
 
 ## Notes
 
-- The **Statamic Control Panel** is not available on the Vercel site (static export only).
-- Do not run `npm run dev` before deploying; the build removes `public/hot` and uses production assets.
-- Content changes in `content/` are included on the next deploy after you push.
-
-### Adding a new page later
-
-1. Create `content/collections/pages/your-slug.md` with `template:` set to your Antlers view name.
-2. Add `entry: your-slug` to `content/trees/collections/pages.yaml`.
-3. Push to GitHub — Vercel rebuilds with the new HTML file.
+- Statamic Control Panel is **not** on the live Vercel site (static export only).
+- Do not run `npm run dev` before generating the static site; remove `public/hot` and use `npm run build`.
+- `build.sh` is kept for reference; deployment uses GitHub Actions instead of Vercel’s PHP/Node environment.
