@@ -14,7 +14,13 @@ export APP_ENV="${APP_ENV:-production}"
 # Install PHP 8.2 (available on Vercel's Amazon Linux 2023 image; 8.3 is not in repos)
 dnf clean metadata
 dnf install -y php8.2 php8.2-{common,mbstring,gd,bcmath,xml,cli,intl,zip}
-dnf install -y wget nodejs npm
+dnf install -y wget curl
+
+# Vite 8 requires Node 20+; Amazon Linux default is Node 18
+curl -fsSL https://rpm.nodesource.com/setup_20.x | bash -
+dnf install -y nodejs
+node -v
+npm -v
 
 # Use PHP 8.2 binary explicitly
 if command -v php8.2 >/dev/null 2>&1; then
